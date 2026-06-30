@@ -1,0 +1,25 @@
+<!-- @dsCard group="Spacing" viewport="700x150" name="Spacing Scale" subtitle="4px 베이스 그리드 — space-1(4) → space-12(48)." -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 24px; background: #fff; display:flex; gap:18px; align-items:flex-end; }
+  .col { display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .bar { background: var(--indigo-400); border-radius: var(--radius-xs); width: 100%; }
+  .col span { font:var(--fw-semibold) 11px var(--font-sans); color:var(--ink); }
+  .col small { font:var(--fw-medium) 10px var(--font-sans); color:var(--muted); }
+  .col { width: 56px; }
+</style>
+</head>
+<body>
+  <div class="col"><div class="bar" style="height:4px"></div><span>4</span><small>space-1</small></div>
+  <div class="col"><div class="bar" style="height:8px"></div><span>8</span><small>space-2</small></div>
+  <div class="col"><div class="bar" style="height:12px"></div><span>12</span><small>space-3</small></div>
+  <div class="col"><div class="bar" style="height:16px"></div><span>16</span><small>space-4</small></div>
+  <div class="col"><div class="bar" style="height:24px"></div><span>24</span><small>space-6</small></div>
+  <div class="col"><div class="bar" style="height:32px"></div><span>32</span><small>space-8</small></div>
+  <div class="col"><div class="bar" style="height:48px"></div><span>48</span><small>space-12</small></div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>솔로프리너 칸반 보드 · 브랜드 컨셉 시안</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ink: #16181d;
+    --muted: #6b7280;
+    --line: #e7e9ee;
+    --bg: #f6f7f9;
+  }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 56px 24px 80px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  .page-head { margin-bottom: 48px; }
+  .page-head .eyebrow {
+    font-size: 13px; font-weight: 600; letter-spacing: .06em;
+    color: var(--muted); text-transform: uppercase; margin-bottom: 12px;
+  }
+  .page-head h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .page-head p { font-size: 15px; color: var(--muted); max-width: 640px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(20,24,29,.08); }
+
+  /* logo stage */
+  .stage {
+    height: 220px; display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .pos-tag {
+    position: absolute; top: 16px; left: 16px;
+    font-size: 11px; font-weight: 600; letter-spacing: .04em;
+    padding: 5px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.7); backdrop-filter: blur(6px);
+  }
+
+  .card-body { padding: 24px 24px 28px; border-top: 1px solid var(--line); }
+  .brand-name { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 2px; }
+  .tagline { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 16px; }
+  .desc { font-size: 13.5px; color: #3f444c; margin-bottom: 18px; }
+  .meta { display: flex; flex-direction: column; gap: 8px; }
+  .meta-row { display: flex; gap: 10px; font-size: 12.5px; }
+  .meta-row b { color: var(--ink); min-width: 56px; font-weight: 600; }
+  .meta-row span { color: var(--muted); }
+  .swatches { display: flex; gap: 6px; margin-top: 4px; }
+  .sw { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,.06); }
+
+  /* ---------- Concept 1: Flow (미니멀/생산성) ---------- */
+  .stage-1 { background: linear-gradient(135deg, #f0f4ff 0%, #eef0ff 100%); }
+  .logo-1 { display: flex; align-items: center; gap: 12px; }
+  .logo-1 .mark { display: flex; gap: 4px; align-items: flex-end; height: 40px; }
+  .logo-1 .mark i { width: 9px; border-radius: 3px; display: block; }
+  .logo-1 .mark i:nth-child(1){ height: 18px; background:#c7d2fe; }
+  .logo-1 .mark i:nth-child(2){ height: 28px; background:#818cf8; }
+  .logo-1 .mark i:nth-child(3){ height: 40px; background:#4f46e5; }
+  .logo-1 .wm { font-size: 27px; font-weight: 700; letter-spacing: -.02em; color:#312e81; }
+  .logo-1 .wm span { color:#4f46e5; }
+
+  /* ---------- Concept 2: Solo (대담/개성/크리에이터) ---------- */
+  .stage-2 { background: linear-gradient(135deg,#fff7ed,#fef3e8); }
+  .logo-2 { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .logo-2 .mark {
+    width: 66px; height: 66px; border-radius: 20px;
+    background: #18181b; display:flex; align-items:center; justify-content:center;
+    position: relative;
+  }
+  .logo-2 .mark::after {
+    content:""; position:absolute; width: 22px; height: 22px; border-radius: 50%;
+    background:#ff6b3d; top: 14px; right: 13px;
+  }
+  .logo-2 .mark b { font-size: 34px; font-weight: 800; color:#fff; letter-spacing: -.04em; }
+  .logo-2 .wm { font-size: 24px; font-weight: 800; letter-spacing: -.03em; color:#18181b; }
+
+  /* ---------- Concept 3: Studio (따뜻함/신뢰/프리미엄) ---------- */
+  .stage-3 { background: linear-gradient(135deg,#f3f7f4,#eef4f0); }
+  .logo-3 { display:flex; flex-direction: column; align-items:center; gap: 12px; }
+  .logo-3 .mark { width: 56px; height: 56px; }
+  .logo-3 .wm { font-size: 23px; font-weight: 600; letter-spacing: .12em; color:#1f3d33; text-transform: uppercase; }
+  .logo-3 .sub { font-size: 10.5px; letter-spacing:.3em; color:#5a7d6f; text-transform: uppercase; margin-top:-6px; }
+
+  .foot { margin-top: 44px; font-size: 13px; color: var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="page-head">
+      <div class="eyebrow">Brand Exploration · Kanban for Solopreneurs</div>
+      <h1>세 가지 브랜드 컨셉 시안</h1>
+      <p>같은 제품이라도 “누구에게, 어떤 느낌으로” 말을 거느냐에 따라 브랜드가 완전히 달라집니다. 포지셔닝이 서로 다른 세 방향을 준비했어요.</p>
+    </header>
+
+    <div class="grid">
+
+      <!-- Concept 1 -->
+      <div class="card">
+        <div class="stage stage-1">
+          <div class="pos-tag" style="color:#4f46e5;">① 미니멀 · 생산성</div>
+          <div class="logo-1">
+            <div class="mark"><i></i><i></i><i></i></div>
+            <div class="wm">Flow<span>.</span></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="brand-name">Flowdeck</div>
+          <div class="tagline">Just enough to keep moving.</div>
+          <p class="desc">군더더기 없이 ‘일의 흐름’ 자체에 집중하는 도구. 노션·리니어 같은 모던 SaaS 감성으로, 일 잘하는 1인 기업가를 위한 깔끔한 생산성 브랜드.</p>
+          <div class="meta">
+            <div class="meta-row"><b>타깃</b><span>효율 중시 개발자·기획자형 솔로프리너</span></div>
+            <div class="meta-row"><b>톤</b><span>차분함 · 신뢰 · 집중</span></div>
+            <div class="meta-row"><b>컬러</b>
+              <div class="swatches">
+                <div class="sw" style="background:#4f46e5"></div>
+                <div class="sw" style="background:#818cf8"></div>
+                <div class="sw" style="background:#312e81"></div>
+                <div class="sw" style="background:#eef0ff"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concept 2 -->
+      <div class="card">
+        <div class="stage stage-2">
+          <div class="pos-tag" style="color:#ff6b3d;">② 대담 · 개성</div>
+          <div class="logo-2">
+            <div class="mark"><b>S</b></div>
+            <div class="wm">Solo<span style="color:#ff6b3d">.</span></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="brand-name">Solo</div>
+          <div class="tagline">One person, full power.</div>
+          <p class="desc">“혼자라서 더 강하다”를 외치는 자신감 있는 브랜드. 크리에이터·인디 메이커에게 어울리는 대담한 블랙 + 오렌지의 에너제틱한 개성파.</p>
+          <div class="meta">
+            <div class="meta-row"><b>타깃</b><span>크리에이터 · 인디해커 · 1인 브랜드</span></div>
+            <div class="meta-row"><b>톤</b><span>자신감 · 에너지 · 위트</span></div>
+            <div class="meta-row"><b>컬러</b>
+              <div class="swatches">
+                <div class="sw" style="background:#18181b"></div>
+                <div class="sw" style="background:#ff6b3d"></div>
+                <div class="sw" style="background:#fef3e8"></div>
+                <div class="sw" style="background:#ffffff"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concept 3 -->
+      <div class="card">
+        <div class="stage stage-3">
+          <div class="pos-tag" style="color:#1f3d33;">③ 따뜻함 · 프리미엄</div>
+          <div class="logo-3">
+            <svg class="mark" viewBox="0 0 56 56" fill="none">
+              <rect x="3" y="3" width="50" height="50" rx="14" stroke="#1f3d33" stroke-width="2.5"/>
+              <rect x="13" y="13" width="12" height="20" rx="3" fill="#1f3d33"/>
+              <rect x="31" y="13" width="12" height="30" rx="3" fill="#7aa893"/>
+            </svg>
+            <div>
+              <div class="wm">Atelier</div>
+              <div class="sub">work studio</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="brand-name">Atelier</div>
+          <div class="tagline">Your quiet workspace.</div>
+          <p class="desc">일을 ‘작업실(아틀리에)’처럼 다루는 따뜻하고 단정한 프리미엄 브랜드. 컨설턴트·디자이너·코치처럼 정성스러운 1인 전문가를 위한 차분한 무드.</p>
+          <div class="meta">
+            <div class="meta-row"><b>타깃</b><span>전문직 · 컨설턴트 · 코치형 솔로프리너</span></div>
+            <div class="meta-row"><b>톤</b><span>따뜻함 · 정성 · 신뢰</span></div>
+            <div class="meta-row"><b>컬러</b>
+              <div class="swatches">
+                <div class="sw" style="background:#1f3d33"></div>
+                <div class="sw" style="background:#7aa893"></div>
+                <div class="sw" style="background:#eef4f0"></div>
+                <div class="sw" style="background:#d9c7a3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="foot">전체 폰트: Pretendard · 마음에 드는 방향을 고르면 칸반 웹앱 · 슬라이드 · 로고 · 브랜드 가이드라인으로 확장합니다.</p>
+  </div>
+</body>
+</html>

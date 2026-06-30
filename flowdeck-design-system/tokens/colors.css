@@ -1,0 +1,118 @@
+/* Flowdeck — Color tokens
+   Indigo = trust + focus base. Focus (orange-red) is the disciplined accent
+   reserved ONLY for the single most-important "NOW" task on a board. */
+
+:root {
+  /* ---- Primary: Indigo scale ---- */
+  --indigo-50:  #eef0ff;
+  --indigo-200: #c7d2fe;
+  --indigo-400: #818cf8;
+  --indigo-500: #4f46e5; /* ★ brand primary */
+  --indigo-600: #4338ca;
+  --indigo-700: #312e81;
+
+  /* ---- Focus accent (use sparingly — NOW only) ---- */
+  --focus:      #ff5d3b;
+  --focus-700:  #d8421f; /* pressed / danger-strong */
+  --focus-soft: #ffe6df; /* P1 label bg */
+  --focus-tint: #fff4f0; /* callout bg */
+  --focus-line: #ffd9cf; /* callout / pill border */
+
+  /* ---- Neutrals / ink ---- */
+  --ink:    #16181d; /* headings */
+  --body:   #3f444c; /* body copy */
+  --muted:  #7a808a; /* captions, meta */
+  --line:   #e7e9ee; /* hairline borders */
+  --soft:   #f6f7f9; /* soft surface fill */
+  --bg:     #ffffff;
+
+  /* ---- Priority label palette ---- */
+  --p1-bg: var(--focus-soft);  --p1-fg: var(--focus);
+  --p2-bg: var(--indigo-50);   --p2-fg: var(--indigo-600);
+  --p3-bg: #eef1f4;            --p3-fg: var(--muted);
+
+  /* ---- Semantic feedback ---- */
+  --success:   #1f9d6b;
+  --success-bg:#e6f6ef;
+  --danger:    #d8421f;
+  --danger-bg: #fdece7;
+  --warning:   #c77d11;
+
+  /* ---- Semantic aliases (use these in product) ---- */
+  --color-primary:        var(--indigo-500);
+  --color-primary-hover:  var(--indigo-600);
+  --color-primary-press:  var(--indigo-700);
+  --color-accent:         var(--focus);
+
+  --text-heading:   var(--ink);
+  --text-body:      var(--body);
+  --text-muted:     var(--muted);
+  --text-on-primary:#ffffff;
+  --text-link:      var(--indigo-500);
+
+  --surface-page:   var(--bg);
+  --surface-card:   #ffffff;
+  --surface-soft:   var(--soft);
+  --surface-sunken: var(--soft);
+  --surface-dark:   var(--indigo-700);
+
+  --border-subtle:  var(--line);
+  --border-strong:  #d3d7de;
+  --border-focus:   var(--indigo-400);
+
+  --ring-primary:   rgba(79, 70, 229, 0.32);
+  --ring-focus:     rgba(255, 93, 59, 0.32);
+
+  /* ---- Hero gradient (login / onboarding) ---- */
+  --hero-grad: radial-gradient(120% 120% at 80% 0%, #eef0ff 0%, #ffffff 55%); /* @kind other */
+}
+
+/* ============================================================
+   Dark theme — opt-in via [data-theme="dark"] or .theme-dark.
+   Components reference var(--*) only, so adding these overrides
+   is enough; Focus-red (#ff5d3b) is preserved as the NOW signal.
+   ============================================================ */
+:root[data-theme="dark"],
+.theme-dark {
+  /* Surfaces / ink */
+  --ink:    #f2f3f5;
+  --body:   #c9cdd4;
+  --muted:  #8a909b;
+  --line:   #2b2f38;
+  --soft:   #191c22;
+  --bg:     #15171c;
+
+  --surface-page:   #15171c;
+  --surface-card:   #1e2128;
+  --surface-soft:   #191c22;
+  --surface-sunken: #191c22;
+  --surface-dark:   #0f1115;
+
+  --border-subtle:  #2b2f38;
+  --border-strong:  #3a3f4a;
+
+  /* Indigo remaps — lighter tints read on dark surfaces */
+  --indigo-50:  #21243d;
+  --indigo-600: #a5b4fc;
+  --indigo-700: #c7d2fe;
+  --color-primary:       #4f46e5;
+  --color-primary-hover: #5b53ea;
+  --color-primary-press: #6d68c9;
+  --text-link:  #a5b4fc;
+
+  /* Focus accent — hue preserved, tints darkened for dark bg */
+  --focus-soft: #3a2018;
+  --focus-tint: #2c1c17;
+  --focus-line: #5e3526;
+
+  /* Priority + feedback backgrounds */
+  --p1-bg: #3a2018;
+  --p2-bg: #21243d;
+  --p3-bg: #23262d;
+  --success-bg: #12291f;
+  --danger-bg:  #321a14;
+
+  /* Rings + hero */
+  --ring-primary: rgba(129, 140, 248, 0.36);
+  --hero-grad: radial-gradient(120% 120% at 80% 0%, #21243d 0%, #15171c 55%); /* @kind other */
+}

@@ -1,0 +1,42 @@
+<!-- @dsCard group="Brand" viewport="700x210" name="Voice & Tone" subtitle="재촉하지 않고 정리해 줍니다. 짧고, 분명하고, 다음 행동을 알려주는 말투." -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 18px; background: #fff; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .col { border:1px solid var(--line); border-radius: var(--radius-xl); padding:18px; }
+  .col.do { background: var(--indigo-50); border-color: var(--indigo-200); }
+  h4 { font:var(--fw-bold) 13px var(--font-sans); margin:0 0 12px; }
+  .do h4 { color: var(--indigo-600); }
+  .dont h4 { color: #b54034; }
+  ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  li { font:var(--fw-regular) 13px/1.45 var(--font-sans); color:var(--body); padding-left:20px; position:relative; }
+  li::before { position:absolute; left:0; top:0; font-weight:700; }
+  .do li::before { content:"✓"; color: var(--indigo-500); }
+  .dont li::before { content:"✕"; color:#c0392b; }
+  em { font-style:normal; color:var(--ink); font-weight:var(--fw-semibold); }
+</style>
+</head>
+<body>
+  <div class="col do">
+    <h4>이렇게 말합니다</h4>
+    <ul>
+      <li><em>다음 할 일:</em> 가장 중요한 것부터</li>
+      <li>짧고 동사 중심 — “끝냈어요”, “집중 시작”</li>
+      <li>숫자로 명료하게 — “오늘 1순위 1개”</li>
+      <li>판단은 사용자에게, 정리는 우리가</li>
+    </ul>
+  </div>
+  <div class="col dont">
+    <h4>이렇게 말하지 않습니다</h4>
+    <ul>
+      <li>“열정 가득한 하루! 화이팅!” 같은 <em>과한 응원</em></li>
+      <li>“총 47개 작업이 남았습니다” 같은 <em>압박</em></li>
+      <li>전문용어·기능 자랑 위주의 설명</li>
+      <li>느낌표 남발과 장황한 안내문</li>
+    </ul>
+  </div>
+</body>
+</html>

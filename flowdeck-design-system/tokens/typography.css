@@ -1,0 +1,50 @@
+/* Flowdeck — Typography tokens
+   Single typeface across the entire system: Pretendard.
+   Tight tracking on display/heading; generous 1.65 line-height on body. */
+
+:root {
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  --font-mono: "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* ---- Weights ---- */
+  --fw-thin: 100;        /* @kind font */
+  --fw-extralight: 200;  /* @kind font */
+  --fw-light: 300;       /* @kind font */
+  --fw-regular: 400;     /* @kind font */
+  --fw-medium: 500;      /* @kind font */
+  --fw-semibold: 600;    /* @kind font */
+  --fw-bold: 700;        /* @kind font */
+  --fw-extrabold: 800;   /* @kind font */
+  --fw-black: 900;       /* @kind font */
+
+  /* ---- Type scale (px) ---- */
+  --fs-display: 42px; /* hero / big numbers */
+  --fs-h1: 30px;
+  --fs-h2: 26px;
+  --fs-h3: 19px;
+  --fs-title: 17px;
+  --fs-body: 16px;
+  --fs-sm: 14px;
+  --fs-caption: 13px;
+  --fs-xs: 12px;
+  --fs-micro: 11px; /* badge / overline */
+
+  /* ---- Line heights ---- */
+  --lh-tight: 1.1;   /* @kind other */
+  --lh-snug: 1.35;   /* @kind other */
+  --lh-body: 1.65;   /* @kind other */
+
+  /* ---- Letter spacing ---- */
+  --ls-display: -0.035em;  /* @kind other */
+  --ls-heading: -0.02em;   /* @kind other */
+  --ls-tight: -0.01em;     /* @kind other */
+  --ls-normal: 0;          /* @kind other */
+  --ls-overline: 0.14em;   /* @kind other */
+
+  /* ---- Semantic text roles ---- */
+  --text-display: var(--fw-extrabold) var(--fs-display) / var(--lh-tight) var(--font-sans);
+  --text-h1: var(--fw-bold) var(--fs-h1) / var(--lh-snug) var(--font-sans);
+  --text-h2: var(--fw-bold) var(--fs-h2) / var(--lh-snug) var(--font-sans);
+  --text-h3: var(--fw-bold) var(--fs-h3) / var(--lh-snug) var(--font-sans);
+}

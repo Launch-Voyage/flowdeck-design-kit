@@ -1,0 +1,43 @@
+<!-- @dsCard group="Components" viewport="700x250" name="Task Card & NOW Toggle" subtitle="NOW = Focus 글로우 · 카드 내부 토글 패턴 · 드래그 · 디밍 옵션" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--soft); }
+  .cards { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+  .col { width: 230px; display: flex; flex-direction: column; gap: 10px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+  const { TaskCard, NowToggle } = window.FlowdeckDesignSystem_42881e;
+  function Demo() {
+    const [now, setNow] = React.useState(true);
+    return (
+      <div className="cards">
+        <div className="col">
+          {/* Default NOW — static in-card chip in the meta row */}
+          <TaskCard title="투자자 미팅 자료 마감" priority="p1" priorityText="1순위 · 오늘" isNow />
+          <TaskCard title="고객 온보딩 이메일" priority="p2" hasNote dim />
+        </div>
+        <div className="col">
+          {/* Interactive NOW toggle, inside the card */}
+          <TaskCard title="로고 시안 3안 발송" priority="p1" priorityText="1순위" isNow={now}
+            actions={<NowToggle compact size="xs" active={now} onClick={() => setNow(!now)} />} />
+          <TaskCard title="결제 연동 테스트" priority="done" />
+          <TaskCard title="드래그 중 상태" priority="p2" draggable dragging />
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Demo/>);
+</script>
+</body>
+</html>

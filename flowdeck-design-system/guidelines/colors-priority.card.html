@@ -1,0 +1,24 @@
+<!-- @dsCard group="Colors" viewport="700x130" name="Priority Labels" subtitle="P1=Focus / P2=Indigo / P3=Gray — 색 외 텍스트 라벨 병행(색맹 대응)." -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 24px; background: #fff; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .lab { display:inline-flex; align-items:center; gap:6px; font:var(--fw-semibold) 13px var(--font-sans); padding: 6px 12px; border-radius: var(--radius-xs); }
+  .p1 { background: var(--p1-bg); color: var(--p1-fg); }
+  .p2 { background: var(--p2-bg); color: var(--p2-fg); }
+  .p3 { background: var(--p3-bg); color: var(--p3-fg); }
+  .done { background: var(--success-bg); color: var(--success); }
+  .cap { font:var(--fw-medium) 12px var(--font-sans); color:var(--muted); margin-left:auto; }
+</style>
+</head>
+<body>
+  <span class="lab p1">● 1순위 · 오늘</span>
+  <span class="lab p2">● 2순위</span>
+  <span class="lab p3">● 3순위</span>
+  <span class="lab done">✓ 완료</span>
+  <span class="cap">우선순위 자동 정렬: P1 → P3 → 마감 임박순</span>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!-- @dsCard group="Colors" viewport="700x180" name="Focus & Neutrals" subtitle="Focus는 화면당 한 곳, 오직 NOW에만. 나머지는 중립 잉크 스케일." -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 20px; background: #fff; }
+  .row { display: flex; gap: 10px; }
+  .chip { flex: 1; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); }
+  .swatch { height: 56px; position: relative; }
+  .dot { position:absolute; top:8px; left:10px; color:#fff; font:var(--fw-bold) 14px var(--font-sans); }
+  .meta { padding: 8px 10px; }
+  .name { font: var(--fw-semibold) 13px var(--font-sans); color: var(--ink); }
+  .hex { font: var(--fw-medium) 12px var(--font-sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .note { margin-top: 14px; font: var(--fw-medium) 12.5px var(--font-sans); color: var(--focus); background: var(--focus-tint); border: 1px solid var(--focus-line); border-radius: var(--radius-sm); padding: 9px 12px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="chip"><div class="swatch" style="background:var(--focus)"><span class="dot">◉</span></div><div class="meta"><div class="name">Focus</div><div class="hex">#FF5D3B</div></div></div>
+    <div class="chip"><div class="swatch" style="background:var(--ink)"></div><div class="meta"><div class="name">Ink</div><div class="hex">#16181D</div></div></div>
+    <div class="chip"><div class="swatch" style="background:var(--body)"></div><div class="meta"><div class="name">Body</div><div class="hex">#3F444C</div></div></div>
+    <div class="chip"><div class="swatch" style="background:var(--muted)"></div><div class="meta"><div class="name">Muted</div><div class="hex">#7A808A</div></div></div>
+    <div class="chip"><div class="swatch" style="background:var(--line)"></div><div class="meta"><div class="name">Line</div><div class="hex">#E7E9EE</div></div></div>
+    <div class="chip"><div class="swatch" style="background:var(--soft)"></div><div class="meta"><div class="name">Surface</div><div class="hex">#F6F7F9</div></div></div>
+  </div>
+  <div class="note">◉ Focus 컬러는 아껴 쓰세요 — 화면당 한 곳, 오직 ‘지금 집중할 NOW 태스크’에만.</div>
+</body>
+</html>

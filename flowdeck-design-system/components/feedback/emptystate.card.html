@@ -1,0 +1,40 @@
+<!-- @dsCard group="Components" viewport="700x230" name="Empty State" subtitle="빈 프로젝트(full) · 빈 컬럼(compact) — 아이콘 + 메시지 + CTA" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin: 0; padding: 20px; background: #fff; }
+  .row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: stretch; }
+  .frame { border: 1px solid var(--line); border-radius: var(--radius-lg); }
+  .frame.soft { background: var(--soft); border-style: dashed; border-color: var(--border-strong); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+  const { EmptyState, Button } = window.FlowdeckDesignSystem_42881e;
+  const Inbox = () => <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>;
+  function Demo() {
+    return (
+      <div className="row">
+        <div className="frame">
+          <EmptyState icon={<Inbox/>} title="아직 할 일이 없어요"
+            description="가장 중요한 것부터 추가해 보세요."
+            action={<Button icon={<span style={{fontSize:15}}>＋</span>}>할 일 추가</Button>} />
+        </div>
+        <div className="frame soft">
+          <EmptyState compact title="지금 집중할 일을 골라보세요" />
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Demo/>);
+</script>
+</body>
+</html>

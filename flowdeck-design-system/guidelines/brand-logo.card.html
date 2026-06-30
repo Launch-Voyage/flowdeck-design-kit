@@ -1,0 +1,31 @@
+<!-- @dsCard group="Brand" viewport="700x190" name="Logo Lockups" subtitle="세 막대가 솟는 심볼 = 우선순위에 따라 솟아오르는 집중. 가장 높은 막대가 '지금 할 일'." -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 18px; background: #fff; display:grid; grid-template-columns: 1.5fr 1fr; gap:14px; }
+  .cell { border:1px solid var(--line); border-radius: var(--radius-xl); display:flex; align-items:center; justify-content:center; min-height:120px; position:relative; }
+  .cell.dark { background: var(--indigo-700); }
+  .cap { position:absolute; bottom:10px; left:14px; font:var(--fw-medium) 11px var(--font-sans); color:var(--muted); }
+  .lockup { display:flex; align-items:center; gap:12px; }
+  .lockup img { height: 40px; display:block; }
+  .wm { font:var(--fw-extrabold) 28px var(--font-sans); letter-spacing:-.03em; color:var(--indigo-700); }
+  .wm span { color: var(--indigo-500); }
+  .dark .wm { color:#fff; }
+  .dark .wm span { color: var(--indigo-400); }
+  .dark .cap { color:#aab0e8; }
+</style>
+</head>
+<body>
+  <div class="cell">
+    <div class="lockup"><img src="../assets/logo/flowdeck-symbol.svg" alt=""><div class="wm">Flowdeck<span>.</span></div></div>
+    <span class="cap">Primary lockup — 기본형</span>
+  </div>
+  <div class="cell dark">
+    <div class="lockup"><img src="../assets/logo/flowdeck-symbol-dark.svg" alt=""><div class="wm">Flowdeck<span>.</span></div></div>
+    <span class="cap">Dark background</span>
+  </div>
+</body>
+</html>

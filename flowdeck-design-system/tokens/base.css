@@ -1,0 +1,55 @@
+/* Flowdeck — base element defaults (built on the tokens) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "tnum" 0;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  color: var(--text-heading);
+  letter-spacing: var(--ls-heading);
+  font-weight: var(--fw-bold);
+}
+
+p { margin: 0; }
+
+a {
+  color: var(--text-link);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* Numeric alignment for counts, dates, priorities */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Uppercase overline / eyebrow */
+.overline {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+::selection {
+  background: var(--indigo-200);
+  color: var(--ink);
+}

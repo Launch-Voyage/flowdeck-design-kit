@@ -1,0 +1,39 @@
+<!-- @dsCard group="Colors" viewport="700x180" name="Dark Theme" subtitle="[data-theme=dark] 스코프 오버라이드. Focus-red는 NOW 신호로 유지." -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 20px; background: #0f1115; }
+  .panel { background: var(--surface-page); border-radius: var(--radius-xl); padding: 18px; }
+  .row { display: flex; gap: 10px; }
+  .chip { flex: 1; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); }
+  .swatch { height: 48px; }
+  .meta { padding: 7px 9px; background: var(--surface-card); }
+  .name { font: var(--fw-semibold) 12px var(--font-sans); color: var(--ink); }
+  .hex { font: var(--fw-medium) 11px var(--font-sans); color: var(--muted); }
+  .card { margin-top: 12px; display:flex; gap:10px; }
+  .tc { flex:1; background: var(--surface-card); border:1px solid var(--line); border-radius: var(--radius-sm); padding:12px; }
+  .tc.now { border:2px solid var(--focus); box-shadow: var(--shadow-now); }
+  .tt { font: var(--fw-semibold) 13px var(--font-sans); color: var(--ink); }
+  .lab { display:inline-flex; align-items:center; gap:5px; margin-top:8px; font: var(--fw-semibold) 11px var(--font-sans); padding:3px 8px; border-radius: var(--radius-xs); }
+  .p1 { background: var(--p1-bg); color: var(--focus); }
+  .p2 { background: var(--p2-bg); color: var(--indigo-600); }
+</style>
+</head>
+<body class="theme-dark">
+  <div class="panel">
+    <div class="row">
+      <div class="chip"><div class="swatch" style="background:var(--surface-card)"></div><div class="meta"><div class="name">card</div><div class="hex">#1E2128</div></div></div>
+      <div class="chip"><div class="swatch" style="background:var(--soft)"></div><div class="meta"><div class="name">soft</div><div class="hex">#191C22</div></div></div>
+      <div class="chip"><div class="swatch" style="background:var(--indigo-600)"></div><div class="meta"><div class="name">indigo</div><div class="hex">#A5B4FC</div></div></div>
+      <div class="chip"><div class="swatch" style="background:var(--focus)"></div><div class="meta"><div class="name">focus</div><div class="hex">#FF5D3B</div></div></div>
+    </div>
+    <div class="card">
+      <div class="tc now"><div class="tt">투자자 미팅 자료 마감</div><span class="lab p1">● 1순위 · 오늘</span></div>
+      <div class="tc" style="opacity:.5"><div class="tt">고객 온보딩 이메일</div><span class="lab p2">● 2순위</span></div>
+    </div>
+  </div>
+</body>
+</html>

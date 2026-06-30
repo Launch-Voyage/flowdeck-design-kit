@@ -1,0 +1,65 @@
+/* Flowdeck — Spacing, radius, shadow, motion, layout tokens
+   Calm, low-chrome surfaces: hairline borders, soft shadows, generous radii.
+   Spacing is a 4px base grid. */
+
+:root {
+  /* ---- Spacing (4px grid) ---- */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ---- Radius ---- */
+  --radius-xs: 6px;  /* tags, priority labels */
+  --radius-sm: 10px; /* task cards, inputs */
+  --radius-md: 12px; /* buttons, columns, misc */
+  --radius-lg: 14px; /* kanban columns */
+  --radius-xl: 16px; /* cards, modals, panels */
+  --radius-2xl: 18px;/* large boards */
+  --radius-pill: 999px;
+
+  /* ---- Shadow ---- */
+  --shadow-xs: 0 1px 2px rgba(22, 24, 29, 0.05);
+  --shadow-sm: 0 1px 3px rgba(22, 24, 29, 0.06), 0 1px 2px rgba(22, 24, 29, 0.04);
+  --shadow-md: 0 4px 14px rgba(22, 24, 29, 0.08);
+  --shadow-lg: 0 12px 32px rgba(22, 24, 29, 0.12);
+  --shadow-modal: 0 24px 64px rgba(22, 24, 29, 0.22);
+  /* Focus glow — for the single NOW card */
+  --shadow-now: 0 8px 24px rgba(255, 93, 59, 0.16);
+
+  /* ---- Focus ring ---- */
+  --ring-width: 3px;
+  --ring-primary-shadow: 0 0 0 var(--ring-width) var(--ring-primary);
+  --ring-focus-shadow: 0 0 0 var(--ring-width) var(--ring-focus);
+  /* Drag-drop target highlight — dedicated ring (was borrowing --ring-focus) */
+  --drop-ring: 0 0 0 2px var(--indigo-400);
+  --drop-bg: var(--indigo-50);
+
+  /* ---- Motion: calm, no bounce ---- */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);  /* @kind other */
+  --ease-in-out: cubic-bezier(0.45, 0, 0.2, 1);    /* @kind other */
+  --dur-fast: 120ms;  /* @kind other */
+  --dur-base: 200ms;  /* @kind other */
+  --dur-slow: 320ms;  /* @kind other */
+
+  /* ---- Layout ---- */
+  --container-max: 1200px;
+  --topbar-h: 60px;
+  --sidebar-w: 280px;
+  --drawer-w: 400px;
+
+  /* ---- Responsive breakpoints ---- */
+  --bp-mobile: 720px;
+  --bp-tablet: 1024px;
+  /* Recommended mobile board column width (horizontal swipe) */
+  --col-w-mobile: min(84vw, 340px); /* @kind other */
+}

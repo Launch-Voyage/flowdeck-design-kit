@@ -1,0 +1,26 @@
+<!-- @dsCard group="Spacing" viewport="700x160" name="Radius & Shadow" subtitle="부드러운 곡률 + 절제된 그림자. NOW 카드만 Focus 글로우." -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--soft); display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .box { width:96px; height:64px; background:#fff; display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px; font:var(--fw-medium) 11px var(--font-sans); color:var(--muted); border:1px solid var(--line); }
+  .r-sm { border-radius: var(--radius-sm); }
+  .r-md { border-radius: var(--radius-md); }
+  .r-xl { border-radius: var(--radius-xl); }
+  .s-sm { border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); border:none; }
+  .s-md { border-radius: var(--radius-xl); box-shadow: var(--shadow-md); border:none; }
+  .now { border-radius: var(--radius-sm); box-shadow: var(--shadow-now); border:2px solid var(--focus); color:var(--focus); font-weight:var(--fw-bold); }
+</style>
+</head>
+<body>
+  <div class="box r-sm">10 · sm</div>
+  <div class="box r-md">12 · md</div>
+  <div class="box r-xl">16 · xl</div>
+  <div class="box s-sm">shadow-sm</div>
+  <div class="box s-md">shadow-md</div>
+  <div class="box now">NOW glow</div>
+</body>
+</html>

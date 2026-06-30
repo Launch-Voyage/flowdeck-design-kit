@@ -1,0 +1,53 @@
+<!-- @dsCard group="Components" viewport="700x240" name="Modal & Toast" subtitle="할 일 추가 모달 · 삭제 확인(danger) · Undo 토스트" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--soft); }
+  .wrap { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .stack { position: relative; transform: scale(.82); transform-origin: top left; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+  const { Modal, Toast, Button, Input } = window.FlowdeckDesignSystem_42881e;
+  const Trash = () => <span style={{fontSize:18}}>🗑</span>;
+  // Render the delete-confirm modal inline (not fixed) for the card preview.
+  function InlineModal({tone, icon, title, subtitle, children, footer, width=380}) {
+    return (
+      <div style={{width, background:"var(--surface-card)", borderRadius:"var(--radius-xl)", boxShadow:"var(--shadow-modal)", overflow:"hidden"}}>
+        <div style={{padding:"20px 22px 0", display:"flex", gap:13}}>
+          {icon && <div style={{width:38,height:38,flex:"none",borderRadius:"var(--radius-md)",display:"flex",alignItems:"center",justifyContent:"center",background: tone==="danger"?"var(--danger-bg)":"var(--indigo-50)"}}>{icon}</div>}
+          <div><h3 style={{fontSize:17,fontWeight:700,color:"var(--ink)",margin:0}}>{title}</h3>{subtitle&&<p style={{fontSize:13,color:"var(--muted)",marginTop:4}}>{subtitle}</p>}</div>
+        </div>
+        <div style={{padding:"16px 22px", fontSize:14, color:"var(--body)"}}>{children}</div>
+        <div style={{padding:"0 22px 20px", display:"flex", justifyContent:"flex-end", gap:10}}>{footer}</div>
+      </div>
+    );
+  }
+  function Demo() {
+    return (
+      <div className="wrap">
+        <InlineModal title="할 일 추가" subtitle="런칭 준비 프로젝트"
+          footer={<><Button variant="secondary" size="sm">취소</Button><Button size="sm">추가</Button></>}>
+          <Input label="제목" defaultValue="랜딩 페이지 카피 다듬기" />
+        </InlineModal>
+        <InlineModal tone="danger" icon={<Trash/>} title="이 할 일을 삭제할까요?" subtitle="되돌릴 수 없습니다."
+          footer={<><Button variant="secondary" size="sm">취소</Button><Button variant="danger" size="sm">삭제</Button></>}>
+          <span style={{color:"var(--ink)",fontWeight:600}}>“뉴스레터 초안”</span> 카드가 삭제됩니다.
+        </InlineModal>
+        <Toast message="할 일을 삭제했어요" actionLabel="되돌리기" />
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Demo/>);
+</script>
+</body>
+</html>

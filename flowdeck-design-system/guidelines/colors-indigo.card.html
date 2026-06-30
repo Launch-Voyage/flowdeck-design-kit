@@ -1,0 +1,28 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Indigo — Primary" subtitle="신뢰와 집중의 베이스 컬러. Indigo 500이 브랜드 프라이머리." -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 20px; background: #fff; }
+  .row { display: flex; gap: 10px; }
+  .chip { flex: 1; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); }
+  .swatch { height: 64px; }
+  .meta { padding: 8px 10px; }
+  .name { font: var(--fw-semibold) 13px var(--font-sans); color: var(--ink); }
+  .hex { font: var(--fw-medium) 12px var(--font-sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .star { color: var(--indigo-500); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="chip"><div class="swatch" style="background:var(--indigo-50)"></div><div class="meta"><div class="name">Indigo 50</div><div class="hex">#EEF0FF</div></div></div>
+    <div class="chip"><div class="swatch" style="background:var(--indigo-200)"></div><div class="meta"><div class="name">Indigo 200</div><div class="hex">#C7D2FE</div></div></div>
+    <div class="chip"><div class="swatch" style="background:var(--indigo-400)"></div><div class="meta"><div class="name">Indigo 400</div><div class="hex">#818CF8</div></div></div>
+    <div class="chip"><div class="swatch" style="background:var(--indigo-500)"></div><div class="meta"><div class="name">Indigo 500 <span class="star">★</span></div><div class="hex">#4F46E5</div></div></div>
+    <div class="chip"><div class="swatch" style="background:var(--indigo-600)"></div><div class="meta"><div class="name">Indigo 600</div><div class="hex">#4338CA</div></div></div>
+    <div class="chip"><div class="swatch" style="background:var(--indigo-700)"></div><div class="meta"><div class="name">Indigo 700</div><div class="hex">#312E81</div></div></div>
+  </div>
+</body>
+</html>
