@@ -61,7 +61,8 @@
 
 | 파일 | 설명 |
 |---|---|
-| `flowdeck-landing.html` | 랜딩 페이지 (실제 DS 컴포넌트). "앱 열기"는 라이브 앱으로 연결 |
+| `flowdeck-app/` | **실행 가능한 앱** (React + DS) — 게스트로 로그인 없이 바로 사용, 브라우저 로컬 저장 |
+| `flowdeck-landing.html` | 랜딩 페이지 (실제 DS 컴포넌트) — "앱 열기"를 누르면 위 앱으로 |
 | `flowdeck-pitch-deck.html` | 투자자·이해관계자 피치덱 — `←/→`로 넘기고 `⌘/Ctrl+P`로 PDF 저장 (뷰어: `deck-stage.js`) |
 | `flowdeck-launch-carousel.html` | 출시 SNS 캐러셀 (1080×1080 · 7장, 가로 스와이프) |
 

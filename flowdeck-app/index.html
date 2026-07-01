@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowdeck</title>
+<!-- Flowdeck Design System (installed locally) -->
+<link rel="stylesheet" href="../flowdeck-design-system/styles.css">
+<style>
+  html, body, #root { height: 100%; margin: 0; }
+  body { background: var(--surface-page); }
+  * { box-sizing: border-box; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgba(128,134,146,.45); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+  input, textarea, button { font-family: var(--font-sans); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<!-- Flowdeck DS compiled component bundle -->
+<script src="../flowdeck-design-system/_ds_bundle.js"></script>
+
+<script type="text/babel" data-presets="react">
+const DS = window.FlowdeckDesignSystem_42881e;
+const { Button, Input, SegmentedControl, Switch, PriorityLabel, Toast } = DS;
+const { useState, useEffect, useRef, useCallback } = React;
+
+const DS_BASE = "../flowdeck-design-system";
+const ORDER = { p1: 0, p2: 1, p3: 2 };
+const PALETTE = ["#4f46e5", "#ff5d3b", "#1f9d6b", "#c77d11", "#818cf8"];
+
+// ---------- inline icon ----------
+function Icon({ d, size = 16, color = "currentColor", sw = 2 }) {
+  const paths = [].concat(d);
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color}
+      strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" style={{ display: "block", flex: "none" }}>
+      {paths.map((p, i) => <path key={i} d={p} />)}
+    </svg>
+  );
+}
+const ICO = {
+  plus: ["M12 5v14", "M5 12h14"],
+  arrowR: ["M5 12h14", "M13 6l6 6-6 6"],
+  arrowL: ["M19 12H5", "M11 18l-6-6 6-6"],
+  back: ["M19 12H5", "M11 18l-6-6 6-6"],
+  x: ["M18 6 6 18", "M6 6l12 12"],
+  trash: ["M3 6h18", "M19 6l-1 14H6L5 6", "M9 6V4h6v2"],
+  pencil: ["M12 20h9", "M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"],
+  note: ["M14 3v4a1 1 0 0 0 1 1h4", "M5 3h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z", "M9 13h6", "M9 17h4"],
+  inbox: ["M22 12h-6l-2 3h-4l-2-3H2", "M5.5 5.5h13l3.5 6.5v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-6z"],
+  settings: ["M4 21v-7", "M4 10V3", "M12 21v-9", "M12 8V3", "M20 21v-5", "M20 12V3", "M1 14h6", "M9 8h6", "M17 16h6"],
+  check: ["M5 12l4 4 9-10"],
+};
+
+// ---------- dark theme variable overrides (mirrors prototype) ----------
+const DARK_VARS = {
+  "--bg": "#15171c", "--surface-page": "#15171c", "--surface-card": "#1e2128", "--soft": "#191c22", "--surface-soft": "#191c22",
+  "--ink": "#f2f3f5", "--body": "#c9cdd4", "--muted": "#8a909b",
+  "--line": "#2b2f38", "--border-strong": "#3a3f4a", "--border-subtle": "#2b2f38", "--border-focus": "#6366f1",
+  "--indigo-50": "#21243d", "--indigo-200": "#3a3f6b", "--indigo-600": "#a5b4fc", "--indigo-700": "#c7d2fe", "--text-link": "#a5b4fc",
+  "--focus-tint": "#2c1c17", "--focus-line": "#5e3526", "--focus-soft": "#3a201a",
+  "--p2-bg": "#21243d", "--p3-bg": "#23262d", "--success-bg": "#12291f", "--danger-bg": "#321a14",
+  "--hero-grad": "radial-gradient(120% 120% at 80% 0%, #22253d 0%, #15171c 55%)",
+};
+
+const PRIORITY_OPTS = [{ value: "p1", label: "1순위", tone: "focus" }, { value: "p2", label: "2순위" }, { value: "p3", label: "3순위" }];
+
+function defCols() {
+  return [
+    { key: "todo", label: "To do" },
+    { key: "doing", label: "Doing", locked: true },
+    { key: "done", label: "Done" },
+  ];
+}
+
+function seedState() {
+  return {
+    screen: "login",
+    selectedId: "p1",
+    doneToday: 1,
+    onboardStep: 1,
+    dark: false,
+    addOpen: false, addTitle: "", addPriority: "p2", addCol: "todo", addDue: "", addKeep: false,
+    drawerId: null,
+    del: null,
+    toast: null,
+    settingsOpen: false,
+    draggingId: null, dragOverCol: null,
+    editingColKey: null, editingColLabel: "",
+    loginEmail: "", loginPw: "",
+    suName: "", suEmail: "", suPw: "", suPw2: "",
+    projects: [
+      { id: "p1", name: "런칭 준비", color: "#4f46e5" },
+      { id: "p2", name: "카페 리브랜딩", color: "#ff5d3b" },
+      { id: "p3", name: "뉴스레터", color: "#1f9d6b" },
+    ],
+    columns: { p1: defCols(), p2: defCols(), p3: defCols() },
+    tasks: {
+      p1: [
+        { id: "t1", title: "투자자 미팅 자료 마감", priority: "p1", col: "doing", due: "2026-06-30", note: "10장 이내로", isNow: true },
+        { id: "t2", title: "고객 온보딩 이메일 시퀀스", priority: "p2", col: "doing", due: "", note: "", isNow: false },
+        { id: "t3", title: "랜딩 페이지 카피 다듬기", priority: "p2", col: "todo", due: "2026-07-02", note: "", isNow: false },
+        { id: "t4", title: "가격 페이지 A/B 안 정리", priority: "p3", col: "todo", due: "", note: "초안 있음", isNow: false },
+        { id: "t5", title: "베타 피드백 취합", priority: "p3", col: "todo", due: "", note: "", isNow: false },
+        { id: "t6", title: "결제 연동 테스트", priority: "p2", col: "done", due: "", note: "", isNow: false },
+      ],
+      p2: [
+        { id: "t7", title: "로고 시안 3안 발송", priority: "p1", col: "doing", due: "2026-07-01", note: "", isNow: true },
+        { id: "t8", title: "컬러 팔레트 확정", priority: "p2", col: "todo", due: "", note: "", isNow: false },
+        { id: "t9", title: "메뉴판 인쇄 입고", priority: "p2", col: "done", due: "", note: "", isNow: false },
+      ],
+      p3: [
+        { id: "t10", title: "이번 호 주제 선정", priority: "p2", col: "todo", due: "", note: "", isNow: false },
+      ],
+    },
+  };
+}
+
+function formatDue(raw) {
+  if (!raw) return "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if (!m) return raw;
+  const days = ["일", "월", "화", "수", "목", "금", "토"];
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return (d.getMonth() + 1) + "/" + d.getDate() + " (" + days[d.getDay()] + ")";
+}
+
+function nowBtnStyle(active, atRight) {
+  return Object.assign({
+    marginLeft: atRight ? "auto" : 0,
+    display: "inline-flex", alignItems: "center", gap: 4,
+    padding: "4px 10px", fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600,
+    lineHeight: 1, borderRadius: "var(--radius-pill)", cursor: "pointer", whiteSpace: "nowrap",
+    letterSpacing: ".04em", transition: "all var(--dur-fast) var(--ease-out)",
+  }, active
+    ? { color: "#fff", background: "var(--focus)", border: "1px solid var(--focus)" }
+    : { color: "var(--focus)", background: "var(--focus-tint)", border: "1px solid var(--focus-line)" });
+}
+
+// ====================================================================
+const STORAGE_KEY = "flowdeck:v1";
+function loadState() {
+  let st = seedState();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      // merge saved data over a fresh seed; reset transient UI state
+      st = { ...seedState(), ...saved, addOpen: false, drawerId: null, del: null, settingsOpen: false, toast: null, draggingId: null, dragOverCol: null, editingColKey: null, editingColLabel: "" };
+    }
+  } catch (_) {}
+  // Entering from the landing (?from=landing) always starts at the login screen.
+  try { if (new URLSearchParams(window.location.search).get("from") === "landing") st.screen = "login"; } catch (_) {}
+  return st;
+}
+
+function App() {
+  const [s, setS] = useState(loadState);
+  const [vw, setVw] = useState(typeof window !== "undefined" ? window.innerWidth : 1280);
+  const seq = useRef(Date.now() % 100000);
+  const toastTimer = useRef(null);
+  const patch = (obj) => setS(prev => ({ ...prev, ...(typeof obj === "function" ? obj(prev) : obj) }));
+  const sRef = useRef(s); sRef.current = s;
+  const mobile = vw <= 720;
+
+  const showToast = useCallback((t) => {
+    setS(prev => ({ ...prev, toast: t }));
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setS(prev => ({ ...prev, toast: null })), 5000);
+  }, []);
+
+  // persist data to localStorage on change
+  useEffect(() => {
+    try {
+      const { screen, selectedId, doneToday, dark, projects, columns, tasks } = s;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ screen, selectedId, doneToday, dark, projects, columns, tasks }));
+    } catch (_) {}
+  }, [s.screen, s.selectedId, s.doneToday, s.dark, s.projects, s.columns, s.tasks]);
+
+  // strip the ?from=landing marker so an in-app refresh restores the last screen
+  useEffect(() => {
+    try {
+      if (window.location.search.indexOf("from=landing") !== -1) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+    } catch (_) {}
+  }, []);
+
+  // keyboard + resize
+  useEffect(() => {
+    const onKey = (e) => {
+      const st = sRef.current;
+      if (e.key === "Escape") {
+        if (st.settingsOpen) setS(p => ({ ...p, settingsOpen: false }));
+        else if (st.del) setS(p => ({ ...p, del: null }));
+        else if (st.addOpen) setS(p => ({ ...p, addOpen: false }));
+        else if (st.drawerId) setS(p => ({ ...p, drawerId: null }));
+        return;
+      }
+      const tag = (e.target && e.target.tagName || "").toLowerCase();
+      const typing = tag === "input" || tag === "textarea";
+      if (!typing && st.screen === "board" && (e.key === "n" || e.key === "N")) {
+        e.preventDefault();
+        const cols = st.columns[st.selectedId] || [];
+        setS(p => ({ ...p, addOpen: true, addTitle: "", addPriority: "p2", addCol: (cols[0] && cols[0].key) || "todo", addDue: "", addKeep: false }));
+      }
+    };
+    const onResize = () => setVw(window.innerWidth);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => { document.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); if (toastTimer.current) clearTimeout(toastTimer.current); };
+  }, []);
+
+  const curTasks = () => s.tasks[s.selectedId] || [];
+  const curColumns = () => s.columns[s.selectedId] || [];
+  const project = s.projects.find(p => p.id === s.selectedId) || s.projects[0] || null;
+
+  // ---- nav / auth ----
+  const doLogin = () => patch({ screen: "hub" });
+  const doGuest = () => patch({ screen: "onboard", onboardStep: 1 });
+  const doSignup = () => patch({ screen: "onboard", onboardStep: 1 });
+  const onboardNext = () => patch(prev => prev.onboardStep === 1 ? { onboardStep: 2 } : { screen: "hub" });
+
+  // ---- projects ----
+  const newProject = () => {
+    const id = "pr" + (++seq.current);
+    setS(prev => ({
+      ...prev,
+      projects: [...prev.projects, { id, name: "새 프로젝트", color: PALETTE[prev.projects.length % PALETTE.length] }],
+      columns: { ...prev.columns, [id]: defCols() },
+      tasks: { ...prev.tasks, [id]: [] },
+      selectedId: id,
+    }));
+  };
+  const removeProject = (id) => {
+    setS(prev => {
+      const projects = prev.projects.filter(p => p.id !== id);
+      const tasks = { ...prev.tasks }; delete tasks[id];
+      const columns = { ...prev.columns }; delete columns[id];
+      let selectedId = prev.selectedId;
+      if (selectedId === id) selectedId = projects[0] ? projects[0].id : null;
+      return { ...prev, projects, tasks, columns, selectedId };
+    });
+    showToast({ message: "프로젝트를 삭제했어요" });
+  };
+
+  // ---- tasks ----
+  const toggleNow = (id) => setS(prev => {
+    const pid = prev.selectedId;
+    const cur = prev.tasks[pid].find(t => t.id === id);
+    const willOn = !cur.isNow;
+    return { ...prev, tasks: { ...prev.tasks, [pid]: prev.tasks[pid].map(t => ({ ...t, isNow: t.id === id ? willOn : false })) } };
+  });
+  const updateTask = (id, p) => {
+    const pid = s.selectedId;
+    const old = (s.tasks[pid] || []).find(t => t.id === id);
+    setS(prev => ({
+      ...prev,
+      tasks: { ...prev.tasks, [pid]: prev.tasks[pid].map(t => {
+        if (t.id !== id) return t;
+        const nt = { ...t, ...p };
+        if (p.col && p.col !== "doing") nt.isNow = false;
+        return nt;
+      }) },
+    }));
+    if (p.col === "done" && old && old.col !== "done") {
+      setS(prev => ({ ...prev, doneToday: prev.doneToday + 1 }));
+      showToast({ message: "끝냈어요 — 좋은 흐름이에요", tone: "success" });
+    }
+  };
+  const reorderTask = (dragId, targetId, targetCol) => {
+    if (targetId && targetId === dragId) return;
+    const pid = s.selectedId;
+    const before = (s.tasks[pid] || []).find(t => t.id === dragId);
+    setS(prev => {
+      const list = [...prev.tasks[pid]];
+      const di = list.findIndex(t => t.id === dragId);
+      if (di < 0) return prev;
+      const oldCol = list[di].col;
+      let moved = list.splice(di, 1)[0];
+      moved = { ...moved, col: targetCol };
+      if (targetCol !== "doing") moved.isNow = false;
+      if (targetId) {
+        const ti = list.findIndex(t => t.id === targetId);
+        list.splice(ti < 0 ? list.length : ti, 0, moved);
+      } else list.push(moved);
+      const next = { ...prev, tasks: { ...prev.tasks, [pid]: list } };
+      if (targetCol === "done" && oldCol !== "done") next.doneToday = prev.doneToday + 1;
+      return next;
+    });
+    if (targetCol === "done" && before && before.col !== "done") showToast({ message: "끝냈어요 — 좋은 흐름이에요", tone: "success" });
+  };
+
+  // ---- add modal ----
+  const openAdd = () => { const c = curColumns(); patch({ addOpen: true, addTitle: "", addPriority: "p2", addCol: (c[0] && c[0].key) || "todo", addDue: "", addKeep: false }); };
+  const submitAdd = () => {
+    if (!s.addTitle.trim()) return;
+    const id = "t" + (++seq.current);
+    const { addTitle, addPriority, addCol, addDue, addKeep, selectedId } = s;
+    setS(prev => ({ ...prev, tasks: { ...prev.tasks, [selectedId]: [...prev.tasks[selectedId], { id, title: addTitle.trim(), priority: addPriority, col: addCol, due: addDue, note: "", isNow: false }] } }));
+    showToast({ message: "할 일을 추가했어요", tone: "success" });
+    if (addKeep) patch({ addTitle: "", addDue: "" });
+    else patch({ addOpen: false });
+  };
+
+  // ---- delete (3 kinds) ----
+  const requestDeleteTask = (id) => { const t = curTasks().find(x => x.id === id); patch({ del: { kind: "task", id, name: t.title } }); };
+  const requestDeleteProject = (id) => { const p = s.projects.find(x => x.id === id); patch({ del: { kind: "project", id, name: p.name, count: (s.tasks[id] || []).length } }); };
+  const requestDeleteColumn = (key) => {
+    const col = curColumns().find(c => c.key === key);
+    if (!col || col.locked) return;
+    const count = curTasks().filter(t => t.col === key).length;
+    if (count > 0) patch({ del: { kind: "column", id: key, name: col.label, count } });
+    else removeColumn(key);
+  };
+  const confirmDelete = () => {
+    const d = s.del; const pid = s.selectedId;
+    if (!d) return;
+    if (d.kind === "task") {
+      const t = s.tasks[pid].find(x => x.id === d.id);
+      setS(prev => ({ ...prev, tasks: { ...prev.tasks, [pid]: prev.tasks[pid].filter(x => x.id !== d.id) }, del: null, drawerId: prev.drawerId === d.id ? null : prev.drawerId }));
+      showToast({ message: "할 일을 삭제했어요", actionLabel: "되돌리기", onAction: () => { setS(prev => ({ ...prev, tasks: { ...prev.tasks, [pid]: [...prev.tasks[pid], t] }, toast: null })); if (toastTimer.current) clearTimeout(toastTimer.current); } });
+    } else if (d.kind === "project") { removeProject(d.id); patch({ del: null }); }
+    else if (d.kind === "column") { removeColumn(d.id); patch({ del: null }); }
+  };
+
+  // ---- columns ----
+  const removeColumn = (key) => {
+    const pid = s.selectedId;
+    setS(prev => {
+      const cols = prev.columns[pid].filter(c => c.key !== key);
+      const fallback = cols[0] ? cols[0].key : "todo";
+      const tasks = prev.tasks[pid].map(t => t.col === key ? { ...t, col: fallback, isNow: fallback === "doing" ? t.isNow : false } : t);
+      return { ...prev, columns: { ...prev.columns, [pid]: cols }, tasks: { ...prev.tasks, [pid]: tasks } };
+    });
+    showToast({ message: "컬럼을 삭제했어요" });
+  };
+  const commitRename = () => {
+    const { editingColKey, editingColLabel, selectedId } = s;
+    if (!editingColKey) return;
+    const label = editingColLabel.trim() || "제목 없음";
+    setS(prev => ({ ...prev, columns: { ...prev.columns, [selectedId]: prev.columns[selectedId].map(c => c.key === editingColKey ? { ...c, label } : c) }, editingColKey: null, editingColLabel: "" }));
+  };
+  const addColumn = () => {
+    const pid = s.selectedId;
+    if ((s.columns[pid] || []).length >= 5) { showToast({ message: "컬럼은 최대 5개까지예요" }); return; }
+    const key = "c" + (++seq.current);
+    patch(prev => ({ columns: { ...prev.columns, [pid]: [...prev.columns[pid], { key, label: "새 컬럼" }] }, editingColKey: key, editingColLabel: "새 컬럼" }));
+  };
+
+  // ---- settings ----
+  const resetProject = () => { const pid = s.selectedId; setS(prev => ({ ...prev, tasks: { ...prev.tasks, [pid]: [] }, settingsOpen: false })); showToast({ message: "할 일을 초기화했어요" }); };
+
+  const stop = (e) => e.stopPropagation();
+
+  // ============ derived ============
+  const tasks = curTasks();
+  const cols = curColumns();
+  const colLabel = {}; cols.forEach(c => { colLabel[c.key] = c.label; });
+  const nowCount = tasks.filter(t => t.isNow).length;
+  const progressOf = (pid) => { const t = s.tasks[pid] || []; return t.length ? Math.round(t.filter(x => x.col === "done").length / t.length * 100) : 0; };
+  const boardDot = (color) => ({ width: 10, height: 10, borderRadius: "50%", flex: "none", background: color || "#4f46e5" });
+
+  const rootStyle = Object.assign(
+    { height: "100vh", width: "100%", overflow: "hidden", fontFamily: "var(--font-sans)", color: "var(--body)", display: "flex", flexDirection: "column", background: "var(--surface-page)",
+      "--hero-grad": "radial-gradient(120% 120% at 80% 0%, #eef0ff 0%, #fff 55%)" },
+    s.dark ? DARK_VARS : {}
+  );
+
+  // ============ screens ============
+  let screen;
+  if (s.screen === "login") screen = <Login {...{ s, patch, doLogin, doGuest }} />;
+  else if (s.screen === "signup") screen = <Signup {...{ s, patch, doSignup }} />;
+  else if (s.screen === "onboard") screen = <Onboard {...{ s, patch, onboardNext }} />;
+  else if (s.screen === "hub") screen = <Hub {...{ s, patch, mobile, project, tasks, colLabel, progressOf, newProject, openAdd, requestDeleteProject, requestDeleteTask }} />;
+  else screen = <Board {...{ s, patch, mobile, project, tasks, cols, nowCount, openAdd, addColumn, toggleNow, reorderTask, requestDeleteColumn, commitRename, boardDot }} />;
+
+  return (
+    <div style={rootStyle}>
+      {screen}
+      {s.addOpen && <AddModal {...{ s, patch, project, cols, submitAdd, boardDot }} />}
+      {s.drawerId && <Drawer {...{ s, patch, tasks, project, updateTask, toggleNow, requestDeleteTask, boardDot }} />}
+      {s.del && <DeleteConfirm {...{ s, patch, confirmDelete }} />}
+      {s.settingsOpen && <Settings {...{ s, patch, resetProject }} />}
+      {s.toast && (
+        <div style={{ position: "fixed", bottom: 24, left: "50%", transform: "translateX(-50%)", zIndex: 200 }}>
+          <Toast message={s.toast.message} actionLabel={s.toast.actionLabel} onAction={s.toast.onAction} tone={s.toast.tone || "default"} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------------- Login (S7a) ----------------
+function Login({ s, patch, doLogin, doGuest }) {
+  const disabled = !(s.loginEmail.trim() && s.loginPw.trim());
+  return (
+    <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--hero-grad)", padding: 24 }}>
+      <div style={{ width: 392, maxWidth: "100%", background: "var(--surface-card)", border: "1px solid var(--line)", borderRadius: "var(--radius-xl)", boxShadow: "var(--shadow-md)", padding: "32px 30px" }}>
+        <Brand center />
+        <h1 style={hAuth}>다시 오신 걸 환영해요</h1>
+        <p style={pAuth}>로그인하면 모든 기기에서 보드가 동기화돼요.</p>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 22 }}>
+          <Input label="이메일" type="email" placeholder="you@example.com" value={s.loginEmail} onChange={e => patch({ loginEmail: e.target.value })} />
+          <Input label="비밀번호" type="password" placeholder="••••••••" value={s.loginPw} onChange={e => patch({ loginPw: e.target.value })} />
+          <Button block disabled={disabled} onClick={doLogin}>로그인</Button>
+        </div>
+        <Divider />
+        <GoogleBtn label="Google로 계속하기" onClick={doLogin} />
+        <button onClick={doGuest} style={ghostWide}>로그인 없이 둘러보기</button>
+        <p style={footAuth}>계정이 없으신가요? <a href="#" onClick={e => { e.preventDefault(); patch({ screen: "signup" }); }} style={linkA}>회원가입 →</a></p>
+      </div>
+    </div>
+  );
+}
+
+// ---------------- Signup (S7b) ----------------
+function Signup({ s, patch, doSignup }) {
+  const pwError = (s.suPw2 && s.suPw !== s.suPw2) ? "비밀번호가 일치하지 않아요" : "";
+  const disabled = !(s.suEmail.trim() && s.suPw.length >= 8 && s.suPw === s.suPw2);
+  return (
+    <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--hero-grad)", padding: 24, overflowY: "auto" }}>
+      <div style={{ width: 392, maxWidth: "100%", background: "var(--surface-card)", border: "1px solid var(--line)", borderRadius: "var(--radius-xl)", boxShadow: "var(--shadow-md)", padding: 30 }}>
+        <Brand center />
+        <h1 style={hAuth}>지금 시작해요</h1>
+        <p style={pAuth}>가입하고 지금 집중할 한 가지를 정해보세요.</p>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 20 }}>
+          <Input label="이름 (선택)" placeholder="홍길동" value={s.suName} onChange={e => patch({ suName: e.target.value })} />
+          <Input label="이메일" type="email" placeholder="you@example.com" value={s.suEmail} onChange={e => patch({ suEmail: e.target.value })} />
+          <Input label="비밀번호" type="password" placeholder="••••••••" hint="8자 이상" value={s.suPw} onChange={e => patch({ suPw: e.target.value })} />
+          <Input label="비밀번호 확인" type="password" placeholder="••••••••" error={pwError} value={s.suPw2} onChange={e => patch({ suPw2: e.target.value })} />
+          <Button block disabled={disabled} onClick={doSignup}>가입하기</Button>
+        </div>
+        <Divider />
+        <GoogleBtn label="Google로 가입" onClick={doSignup} />
+        <div style={{ marginTop: 14, background: "var(--indigo-50)", border: "1px solid var(--indigo-200)", borderRadius: "var(--radius-md)", padding: "9px 12px", fontSize: 12.5, color: "var(--indigo-700)", textAlign: "center" }}>게스트로 만든 보드는 가입 시 그대로 옮겨와요 ✓</div>
+        <p style={footAuth}>이미 계정이 있으신가요? <a href="#" onClick={e => { e.preventDefault(); patch({ screen: "login" }); }} style={linkA}>로그인</a></p>
+      </div>
+    </div>
+  );
+}
+
+// ---------------- Onboarding (S1) ----------------
+function Onboard({ s, patch, onboardNext }) {
+  const step1 = s.onboardStep === 1;
+  return (
+    <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--hero-grad)", padding: 24 }}>
+      <div style={{ maxWidth: 480, textAlign: "center" }}>
+        <div style={{ display: "inline-flex", gap: 6, alignItems: "flex-end", height: 56, marginBottom: 26 }}>
+          <span style={{ width: 14, height: 24, background: "var(--indigo-200)", borderRadius: 4 }} />
+          <span style={{ width: 14, height: 40, background: "var(--indigo-400)", borderRadius: 4 }} />
+          <span style={{ width: 14, height: 56, background: "var(--focus)", borderRadius: 4 }} />
+        </div>
+        {step1 ? (
+          <React.Fragment>
+            <h1 style={hOnb}>진행 중인 일이 여러 개여도,<br />지금 집중할 건 <span style={{ color: "var(--focus)" }}>하나</span>입니다.</h1>
+            <p style={pOnb}>Doing 카드 중 단 하나만 ◉ NOW로 지정해, 멀티태스킹의 유혹을 줄이고 몰입을 지켜요.</p>
+          </React.Fragment>
+        ) : (
+          <React.Fragment>
+            <h1 style={hOnb}>우선순위를 정하면,<br /><span style={{ color: "var(--indigo-500)" }}>자동으로 정렬</span>돼요.</h1>
+            <p style={pOnb}>프로젝트별로 보드를 나누고 P1~P3로 우선순위를 정하면, 가장 중요한 일이 늘 위로 올라옵니다.</p>
+          </React.Fragment>
+        )}
+        <div style={{ display: "flex", gap: 6, justifyContent: "center", marginTop: 26 }}>
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: step1 ? "var(--indigo-500)" : "var(--border-strong)" }} />
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: !step1 ? "var(--indigo-500)" : "var(--border-strong)" }} />
+        </div>
+        <div style={{ display: "flex", gap: 10, justifyContent: "center", marginTop: 24 }}>
+          {!step1 && <Button variant="ghost" icon={<Icon d={ICO.arrowL} />} onClick={() => patch({ onboardStep: 1 })}>이전</Button>}
+          <Button variant="ghost" onClick={() => patch({ screen: "hub" })}>건너뛰기</Button>
+          <Button size="lg" iconRight={<Icon d={ICO.arrowR} />} onClick={onboardNext}>{step1 ? "다음" : "시작하기"}</Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------------- Hub (S2) ----------------
+function Hub({ s, patch, mobile, project, tasks, colLabel, progressOf, newProject, openAdd, requestDeleteProject, requestDeleteTask }) {
+  const sorted = [...tasks].sort((a, b) => ORDER[a.priority] - ORDER[b.priority]);
+  const sidebar = mobile
+    ? { width: "100%", flex: "none", maxHeight: "42vh", borderBottom: "1px solid var(--line)", padding: "12px 14px", display: "flex", flexDirection: "column", background: "var(--soft)" }
+    : { width: 280, flex: "none", borderRight: "1px solid var(--line)", padding: "18px 16px", display: "flex", flexDirection: "column", background: "var(--soft)" };
+  const mainHead = mobile
+    ? { display: "flex", flexDirection: "column", gap: 12, alignItems: "stretch", padding: 16, borderBottom: "1px solid var(--line)" }
+    : { display: "flex", justifyContent: "space-between", alignItems: "flex-end", padding: "26px 28px 18px", borderBottom: "1px solid var(--line)" };
+  const headPad = mobile ? "10px 16px" : "12px 28px";
+  const rowPad = mobile ? "12px 16px" : "13px 28px";
+  return (
+    <div style={{ flex: 1, display: "flex", flexDirection: "column", minHeight: 0, background: "var(--surface-card)" }}>
+      <div style={guestBanner}><span style={{ width: 8, height: 8, borderRadius: 2, background: "var(--indigo-500)" }} />로컬 저장 중 · 로그인하면 모든 기기에서 동기화돼요<a href="#" onClick={e => { e.preventDefault(); patch({ screen: "login" }); }} style={{ marginLeft: 6, color: "var(--indigo-500)", fontWeight: 600, textDecoration: "none" }}>로그인</a></div>
+      <div style={{ display: "flex", flex: 1, minHeight: 0, flexDirection: mobile ? "column" : "row" }}>
+        <aside style={sidebar}>
+          <Brand small />
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 8px 8px" }}>
+            <span style={overline}>프로젝트</span><span style={{ fontSize: 12, color: "var(--muted)" }}>{s.projects.length}</span>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 2, flex: 1, overflowY: "auto" }}>
+            {s.projects.map(p => {
+              const sel = p.id === s.selectedId;
+              return (
+                <button key={p.id} onClick={() => patch({ selectedId: p.id })} style={{ display: "flex", alignItems: "center", gap: 9, padding: "9px 10px", borderRadius: "var(--radius-md)", cursor: "pointer", fontFamily: "var(--font-sans)", fontSize: 14, width: "100%", textAlign: "left", background: sel ? "var(--surface-card)" : "transparent", border: sel ? "1px solid var(--line)" : "1px solid transparent", boxShadow: sel ? "var(--shadow-xs)" : "none" }}>
+                  <span style={{ width: 9, height: 9, borderRadius: "50%", flex: "none", background: p.color }} />
+                  <span style={{ flex: 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontWeight: sel ? 600 : 500, color: sel ? "var(--ink)" : "var(--body)" }}>{p.name}</span>
+                  <span style={{ fontSize: 11.5, color: "var(--muted)" }}>{progressOf(p.id)}%</span>
+                  {s.projects.length > 1 && <span onClick={e => { e.stopPropagation(); requestDeleteProject(p.id); }} title="삭제" style={{ display: "inline-flex", color: "var(--muted)", opacity: .6 }}><Icon d={ICO.trash} size={13} /></span>}
+                </button>
+              );
+            })}
+          </div>
+          <button onClick={newProject} style={newProjBtn}><Icon d={ICO.plus} size={16} /> 새 프로젝트</button>
+        </aside>
+        <main style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
+          <div style={mainHead}>
+            <div>
+              <div style={eyebrow}>카드 관리</div>
+              <h1 style={{ fontSize: 24, fontWeight: 800, letterSpacing: "-.03em", color: "var(--ink)", margin: "2px 0 0" }}>{project ? project.name : ""}</h1>
+            </div>
+            <div style={{ display: "flex", gap: 10 }}>
+              <Button variant="secondary" icon={<Icon d={ICO.plus} size={16} />} onClick={openAdd}>할 일 추가</Button>
+              <Button iconRight={<Icon d={ICO.arrowR} size={16} />} onClick={() => patch({ screen: "board" })}>보드 열기</Button>
+            </div>
+          </div>
+          {sorted.length === 0 ? (
+            <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, textAlign: "center" }}>
+              <div style={emptyTile}><Icon d={ICO.inbox} size={26} color="var(--muted)" /></div>
+              <div style={{ fontSize: 16, fontWeight: 600, color: "var(--ink)" }}>아직 할 일이 없어요</div>
+              <div style={{ fontSize: 14, color: "var(--muted)", marginBottom: 6 }}>가장 중요한 것부터 추가해 보세요.</div>
+              <Button icon={<Icon d={ICO.plus} size={16} />} onClick={openAdd}>할 일 추가</Button>
+            </div>
+          ) : (
+            <div style={{ overflowY: "auto", flex: 1 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, padding: headPad, borderBottom: "1px solid var(--line)", fontSize: 11.5, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", color: "var(--muted)" }}>
+                <span style={{ flex: 1 }}>제목</span><span style={{ width: 74 }}>우선순위</span>{!mobile && <span style={{ width: 64 }}>상태</span>}{!mobile && <span style={{ width: 104 }}>마감</span>}<span style={{ width: 28 }} />
+              </div>
+              {sorted.map(t => (
+                <div key={t.id} onClick={() => patch({ drawerId: t.id })} style={{ display: "flex", alignItems: "center", gap: 12, padding: rowPad, borderBottom: "1px solid var(--line)", cursor: "pointer", fontSize: 14 }}>
+                  <span style={{ flex: 1, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t.isNow && <span style={{ color: "var(--focus)", marginRight: 7 }}>◉</span>}{t.title}</span>
+                  <span style={{ width: 74 }}><PriorityLabel level={t.col === "done" ? "done" : t.priority} /></span>
+                  {!mobile && <span style={{ width: 64 }}><span style={statusChip}>{colLabel[t.col] || t.col}</span></span>}
+                  {!mobile && <span style={{ width: 104, color: "var(--muted)", fontVariantNumeric: "tabular-nums", fontSize: 13 }}>{t.due ? formatDue(t.due) : "—"}</span>}
+                  <span style={{ width: 28, display: "inline-flex", justifyContent: "flex-end" }}><span onClick={e => { e.stopPropagation(); requestDeleteTask(t.id); }} title="삭제" style={{ display: "inline-flex", color: "var(--muted)", cursor: "pointer" }}><Icon d={ICO.trash} size={15} /></span></span>
+                </div>
+              ))}
+            </div>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+// ---------------- Board (S3) ----------------
+function Board({ s, patch, mobile, project, tasks, cols, nowCount, openAdd, addColumn, toggleNow, reorderTask, requestDeleteColumn, commitRename, boardDot }) {
+  const emptyCopy = (key) => key === "doing" ? "지금 집중할 일을 골라보세요." : (key === "done" ? "완료한 일이 여기 모여요." : "아직 할 일이 없어요.");
+  const onColDragOver = (e) => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = "move"; };
+  const header = { display: "flex", justifyContent: "space-between", alignItems: "center", height: 64, padding: mobile ? "0 12px" : "0 24px", background: "var(--surface-card)", borderBottom: "1px solid var(--line)", flex: "none", gap: 8 };
+  return (
+    <div style={{ flex: 1, display: "flex", flexDirection: "column", minHeight: 0, background: "var(--soft)" }}>
+      <header style={header}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
+          <button onClick={() => patch({ screen: "hub" })} title="프로젝트 허브" style={iconBtnGhost}><Icon d={ICO.back} size={18} /></button>
+          <span style={boardDot(project && project.color)} />
+          <h1 style={{ fontSize: 17, fontWeight: 700, color: "var(--ink)", letterSpacing: "-.02em", margin: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{project ? project.name : ""}</h1>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <button onClick={() => patch({ settingsOpen: true })} title="설정" style={iconBtnSoft}><Icon d={ICO.settings} size={17} /></button>
+          <Button variant="secondary" icon={<Icon d={ICO.plus} size={16} />} onClick={addColumn}>컬럼 추가</Button>
+          <Button icon={<Icon d={ICO.plus} size={16} />} onClick={openAdd}>할 일 추가</Button>
+        </div>
+      </header>
+      {nowCount === 0 && (
+        <div style={{ padding: "10px 24px", fontSize: 13.5, color: "var(--body)", background: "var(--surface-card)", borderBottom: "1px solid var(--line)", flex: "none" }}><span style={{ color: "var(--focus)" }}>◉</span> 진행 중인 일 중 하나를 ‘지금 집중’으로 지정해 보세요.</div>
+      )}
+      <div style={mobile ? { flex: 1, overflow: "auto", padding: 16, scrollSnapType: "x proximity" } : { flex: 1, overflow: "auto", padding: 24 }}>
+        <div style={{ display: "flex", gap: 16, alignItems: "flex-start", minHeight: "100%" }}>
+          {cols.map(c => {
+            const items = tasks.filter(t => t.col === c.key);
+            const editing = s.editingColKey === c.key;
+            const over = s.dragOverCol === c.key;
+            const section = {
+              width: mobile ? "84vw" : 300, maxWidth: 340, flex: "none", background: "var(--surface-card)",
+              border: "1px solid " + (over ? "var(--focus)" : "var(--line)"), borderRadius: "var(--radius-lg)", padding: 14,
+              boxShadow: over ? "var(--ring-focus-shadow)" : "none", scrollSnapAlign: mobile ? "start" : "none",
+              transition: "box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out)",
+            };
+            return (
+              <section key={c.key} style={section} onDragOver={onColDragOver}
+                onDragEnter={e => { e.preventDefault(); if (s.dragOverCol !== c.key) patch({ dragOverCol: c.key }); }}
+                onDrop={e => { e.preventDefault(); const id = s.draggingId; if (id) reorderTask(id, null, c.key); patch({ draggingId: null, dragOverCol: null }); }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14, minHeight: 24 }}>
+                  {editing ? (
+                    <input autoFocus value={s.editingColLabel} onChange={e => patch({ editingColLabel: e.target.value })} onBlur={commitRename}
+                      onKeyDown={e => { if (e.key === "Enter") commitRename(); if (e.key === "Escape") patch({ editingColKey: null, editingColLabel: "" }); }}
+                      style={{ fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 700, letterSpacing: ".05em", textTransform: "uppercase", color: "var(--ink)", background: "var(--surface-card)", border: "1px solid var(--border-focus)", boxShadow: "var(--ring-primary-shadow)", borderRadius: "var(--radius-xs)", padding: "3px 7px", outline: "none", width: 130 }} />
+                  ) : (
+                    <React.Fragment>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".05em", textTransform: "uppercase", color: "var(--muted)" }}>{c.label}</span>
+                        <span style={colCount}>{items.length}</span>
+                      </div>
+                      <div style={{ display: "flex", gap: 4 }}>
+                        <span onClick={() => patch({ editingColKey: c.key, editingColLabel: c.label })} title="이름 변경" style={colTool("default")}><Icon d={ICO.pencil} size={13} /></span>
+                        {c.locked
+                          ? <span title="삭제할 수 없어요 — NOW 표시에 필요" style={colTool("locked")}><Icon d={ICO.x} size={13} /></span>
+                          : <span onClick={() => requestDeleteColumn(c.key)} title="컬럼 삭제" style={colTool("delete")}><Icon d={ICO.x} size={13} /></span>}
+                      </div>
+                    </React.Fragment>
+                  )}
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10, minHeight: 40 }}>
+                  {items.map(t => {
+                    const cardStyle = {
+                      position: "relative", background: "var(--surface-card)", borderRadius: "var(--radius-sm)", cursor: "grab",
+                      transition: "box-shadow var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out)",
+                      border: t.isNow ? "2px solid var(--focus)" : "1px solid var(--line)",
+                      boxShadow: t.isNow ? "var(--shadow-now)" : "var(--shadow-xs)",
+                      padding: t.isNow ? "12px 13px" : "13px 14px",
+                      opacity: s.draggingId === t.id ? 0.4 : 1,
+                    };
+                    return (
+                      <div key={t.id} draggable
+                        onDragStart={e => { if (e.dataTransfer) { e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", t.id); } catch (_) {} } patch({ draggingId: t.id }); }}
+                        onDragEnd={() => patch({ draggingId: null, dragOverCol: null })}
+                        onDragOver={onColDragOver}
+                        onDrop={e => { e.preventDefault(); e.stopPropagation(); const id = s.draggingId; if (id) reorderTask(id, t.id, c.key); patch({ draggingId: null, dragOverCol: null }); }}
+                        onClick={() => patch({ drawerId: t.id })} style={cardStyle}>
+                        <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+                          <div style={{ flex: 1, fontSize: 13.5, fontWeight: 600, lineHeight: 1.4, color: "var(--ink)" }}>{t.title}</div>
+                          {t.note && <span title="메모 있음" style={{ color: "var(--muted)", display: "inline-flex", flex: "none", marginTop: 1 }}><Icon d={ICO.note} size={14} /></span>}
+                        </div>
+                        <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10 }}>
+                          <PriorityLabel level={c.key === "done" ? "done" : t.priority} />
+                          {t.due && <span style={{ fontSize: 12, color: "var(--muted)", fontVariantNumeric: "tabular-nums" }}>마감: {formatDue(t.due)}</span>}
+                          {c.key === "doing" && <button onClick={e => { e.stopPropagation(); toggleNow(t.id); }} style={nowBtnStyle(t.isNow, true)}>◉ NOW</button>}
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {items.length === 0 && <div style={{ padding: "22px 12px", textAlign: "center", fontSize: 13, color: "var(--muted)", border: "1px dashed var(--border-strong)", borderRadius: "var(--radius-sm)", lineHeight: 1.5 }}>{emptyCopy(c.key)}</div>}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------------- Add modal (S5) ----------------
+function AddModal({ s, patch, project, cols, submitAdd, boardDot }) {
+  const colOptions = cols.map(c => ({ value: c.key, label: c.label }));
+  return (
+    <Overlay z={100} onClose={() => patch({ addOpen: false })}>
+      <div onClick={e => e.stopPropagation()} style={{ width: 480, maxWidth: "100%", background: "var(--surface-card)", borderRadius: "var(--radius-xl)", boxShadow: "var(--shadow-modal)", overflow: "hidden" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", padding: "22px 24px 0" }}>
+          <div>
+            <h3 style={modalTitle}>할 일 추가</h3>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 7, marginTop: 7, fontSize: 13, color: "var(--muted)", fontWeight: 500 }}><span style={boardDot(project && project.color)} />{project ? project.name : ""}</div>
+          </div>
+          <button onClick={() => patch({ addOpen: false })} aria-label="닫기" style={xBtn}><Icon d={ICO.x} size={18} /></button>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18, padding: "20px 24px" }}>
+          <div>
+            <label style={fieldLbl}>제목</label>
+            <input autoFocus value={s.addTitle} onChange={e => patch({ addTitle: e.target.value })} placeholder="할 일을 입력하세요"
+              onKeyDown={e => { if (e.key === "Enter") submitAdd(); }}
+              style={{ height: 44, width: "100%", padding: "0 14px", fontSize: 15, color: "var(--ink)", background: "var(--surface-card)", border: "1px solid var(--border-focus)", boxShadow: "var(--ring-primary-shadow)", borderRadius: "var(--radius-sm)", outline: "none" }} />
+          </div>
+          <div>
+            <label style={fieldLbl}>우선순위 <span style={{ fontWeight: 500, color: "var(--muted)", fontSize: 12, marginLeft: 4 }}>1 · 2 · 3</span></label>
+            <SegmentedControl value={s.addPriority} onChange={v => patch({ addPriority: v })} options={PRIORITY_OPTS} />
+          </div>
+          <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+            <div style={{ flex: 1, minWidth: 180 }}>
+              <label style={fieldLbl}>컬럼</label>
+              <SegmentedControl value={s.addCol} onChange={v => patch({ addCol: v })} options={colOptions} />
+            </div>
+            <div style={{ flex: 1, minWidth: 150 }}>
+              <label style={fieldLbl}>마감일 <span style={{ fontWeight: 500, color: "var(--muted)", fontSize: 12 }}>선택</span></label>
+              <input type="date" value={s.addDue} onChange={e => patch({ addDue: e.target.value })} style={dateField} />
+            </div>
+          </div>
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 24px", borderTop: "1px solid var(--line)", background: "var(--soft)" }}>
+          <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--body)", cursor: "pointer", fontWeight: 500 }}><input type="checkbox" checked={s.addKeep} onChange={e => patch({ addKeep: e.target.checked })} style={{ accentColor: "var(--indigo-500)", width: 16, height: 16 }} /> 추가 후 계속</label>
+          <div style={{ display: "flex", gap: 10 }}>
+            <Button variant="secondary" onClick={() => patch({ addOpen: false })}>취소</Button>
+            <Button disabled={!s.addTitle.trim()} onClick={submitAdd}>추가</Button>
+          </div>
+        </div>
+      </div>
+    </Overlay>
+  );
+}
+
+// ---------------- Drawer (S4) ----------------
+function Drawer({ s, patch, tasks, project, updateTask, toggleNow, requestDeleteTask, boardDot }) {
+  const t = tasks.find(x => x.id === s.drawerId);
+  if (!t) return null;
+  const colOptions = (s.columns[s.selectedId] || []).map(c => ({ value: c.key, label: c.label }));
+  return (
+    <div onClick={() => patch({ drawerId: null })} style={{ position: "fixed", inset: 0, background: "rgba(22,24,29,.32)", display: "flex", justifyContent: "flex-end", zIndex: 90 }}>
+      <aside onClick={e => e.stopPropagation()} style={{ width: 400, maxWidth: "92%", height: "100%", background: "var(--surface-card)", boxShadow: "var(--shadow-lg)", display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "18px 24px" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13, color: "var(--muted)", fontWeight: 500 }}><span style={boardDot(project && project.color)} />{project ? project.name : ""}</div>
+          <button onClick={() => patch({ drawerId: null })} aria-label="닫기" style={xBtn}><Icon d={ICO.x} size={18} /></button>
+        </div>
+        <div style={{ padding: "4px 24px 24px", display: "flex", flexDirection: "column", gap: 22, overflowY: "auto", flex: 1 }}>
+          <input value={t.title} onChange={e => updateTask(t.id, { title: e.target.value })} style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", letterSpacing: "-.02em", background: "transparent", border: "none", outline: "none", borderBottom: "1px solid var(--line)", padding: "2px 0 6px", fontFamily: "var(--font-sans)", width: "100%" }} />
+          <div><div style={drawerLbl}>우선순위</div><SegmentedControl value={t.priority} onChange={v => updateTask(t.id, { priority: v })} options={PRIORITY_OPTS} /></div>
+          <div><div style={drawerLbl}>상태</div><SegmentedControl value={t.col} onChange={v => updateTask(t.id, { col: v })} options={colOptions} /></div>
+          {t.col === "doing" && (
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: 16, background: "var(--focus-tint)", border: "1px solid var(--focus-line)", borderRadius: "var(--radius-md)" }}>
+              <div><div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)" }}>지금 집중</div><div style={{ fontSize: 12.5, color: "var(--muted)", marginTop: 2 }}>보드당 단 하나만 NOW가 됩니다.</div></div>
+              <button onClick={() => toggleNow(t.id)} style={nowBtnStyle(t.isNow, false)}>◉ NOW</button>
+            </div>
+          )}
+          <div><div style={drawerLbl}>마감일</div><input type="date" value={t.due || ""} onChange={e => updateTask(t.id, { due: e.target.value })} style={{ ...dateField, height: 42, padding: "0 14px" }} /></div>
+          <div><div style={drawerLbl}>메모</div><textarea value={t.note || ""} onChange={e => updateTask(t.id, { note: e.target.value })} placeholder="메모를 입력하세요" style={{ width: "100%", minHeight: 90, padding: 12, fontSize: 14, color: "var(--ink)", background: "var(--surface-card)", border: "1px solid var(--border-strong)", borderRadius: "var(--radius-sm)", outline: "none", resize: "vertical", lineHeight: 1.5 }} /></div>
+        </div>
+        <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 24px", borderTop: "1px solid var(--line)" }}>
+          <Button variant="ghost" style={{ color: "var(--danger)" }} onClick={() => requestDeleteTask(t.id)}>삭제</Button>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12.5, color: "var(--muted)", fontWeight: 500 }}><Icon d={ICO.check} size={14} color="var(--success)" sw={2.4} /> 자동 저장됨</span>
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+// ---------------- Delete confirm (S6) ----------------
+function DeleteConfirm({ s, patch, confirmDelete }) {
+  const d = s.del;
+  let title = "", msg = "";
+  if (d.kind === "task") { title = "이 할 일을 삭제할까요?"; msg = "“" + d.name + "” — 되돌리기는 5초 동안 가능해요."; }
+  else if (d.kind === "project") { title = "프로젝트를 삭제할까요?"; msg = "“" + d.name + "”와(과) 소속 할 일 " + d.count + "개가 모두 삭제됩니다."; }
+  else { title = "컬럼을 삭제할까요?"; msg = "“" + d.name + "” 안의 할 일 " + d.count + "개는 첫 번째 컬럼으로 옮겨져요."; }
+  return (
+    <Overlay z={110} onClose={() => patch({ del: null })}>
+      <div onClick={e => e.stopPropagation()} style={{ width: 400, maxWidth: "100%", background: "var(--surface-card)", borderRadius: "var(--radius-xl)", boxShadow: "var(--shadow-modal)", overflow: "hidden" }}>
+        <div style={{ padding: "24px 24px 0", display: "flex", gap: 14, alignItems: "flex-start" }}>
+          <div style={{ width: 40, height: 40, flex: "none", borderRadius: "var(--radius-md)", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--danger-bg)", color: "var(--danger)", fontWeight: 800, fontSize: 20 }}>!</div>
+          <div style={{ flex: 1 }}>
+            <h3 style={modalTitle}>{title}</h3>
+            <p style={{ fontSize: 13.5, color: "var(--muted)", marginTop: 6, lineHeight: 1.5 }}>{msg}</p>
+          </div>
+        </div>
+        <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, padding: "20px 24px 22px" }}>
+          <Button variant="secondary" onClick={() => patch({ del: null })}>취소</Button>
+          <Button variant="danger" onClick={confirmDelete}>삭제</Button>
+        </div>
+      </div>
+    </Overlay>
+  );
+}
+
+// ---------------- Settings (S8) ----------------
+function Settings({ s, patch, resetProject }) {
+  return (
+    <Overlay z={105} onClose={() => patch({ settingsOpen: false })}>
+      <div onClick={e => e.stopPropagation()} style={{ width: 460, maxWidth: "100%", background: "var(--surface-card)", borderRadius: "var(--radius-xl)", boxShadow: "var(--shadow-modal)", overflow: "hidden" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 24px", borderBottom: "1px solid var(--line)" }}>
+          <h3 style={modalTitle}>설정</h3>
+          <button onClick={() => patch({ settingsOpen: false })} aria-label="닫기" style={xBtn}><Icon d={ICO.x} size={18} /></button>
+        </div>
+        <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 18 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div><div style={{ fontSize: 14, color: "var(--ink)", fontWeight: 600 }}>다크 모드</div><div style={{ fontSize: 12.5, color: "var(--muted)", marginTop: 2 }}>화면을 어둡게 전환해요.</div></div>
+            <Switch checked={s.dark} onChange={v => patch({ dark: !!v })} />
+          </div>
+          <div style={{ borderTop: "1px solid var(--line)", paddingTop: 18, display: "flex", flexDirection: "column", gap: 10 }}>
+            <Button variant="secondary" block onClick={resetProject}>이 프로젝트의 할 일 초기화</Button>
+            <Button variant="ghost" block onClick={() => patch({ settingsOpen: false, screen: "login" })}>로그아웃</Button>
+          </div>
+        </div>
+      </div>
+    </Overlay>
+  );
+}
+
+// ---------------- shared bits ----------------
+function Overlay({ children, onClose, z }) {
+  return <div onClick={onClose} style={{ position: "fixed", inset: 0, background: "rgba(22,24,29,.42)", backdropFilter: "blur(2px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, zIndex: z }}>{children}</div>;
+}
+function Brand({ center, small }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: small ? 9 : 10, justifyContent: center ? "center" : "flex-start", marginBottom: small ? 18 : 22, padding: small ? "0 6px 0" : 0 }}>
+      <img src={DS_BASE + "/assets/logo/flowdeck-symbol.svg"} alt="" style={{ height: small ? 24 : 30 }} />
+      <span style={{ fontWeight: 800, fontSize: small ? 19 : 24, letterSpacing: "-.03em", color: "var(--indigo-700)" }}>Flowdeck<span style={{ color: "var(--indigo-500)" }}>.</span></span>
+    </div>
+  );
+}
+function Divider() { return <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "20px 0", color: "var(--muted)", fontSize: 12.5 }}><span style={{ flex: 1, height: 1, background: "var(--line)" }} />또는<span style={{ flex: 1, height: 1, background: "var(--line)" }} /></div>; }
+function GoogleBtn({ label, onClick }) { return <button onClick={onClick} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 9, width: "100%", height: 44, fontSize: 14, fontWeight: 600, color: "var(--ink)", background: "var(--surface-card)", border: "1px solid var(--border-strong)", borderRadius: "var(--radius-md)", cursor: "pointer" }}><span style={{ fontWeight: 800, color: "var(--indigo-500)", fontSize: 16 }}>G</span> {label}</button>; }
+
+// shared styles
+const hAuth = { fontWeight: 800, fontSize: 22, letterSpacing: "-.03em", color: "var(--ink)", textAlign: "center", margin: 0 };
+const pAuth = { fontSize: 14, color: "var(--muted)", textAlign: "center", margin: "7px 0 0" };
+const footAuth = { fontSize: 13, color: "var(--muted)", textAlign: "center", marginTop: 18 };
+const linkA = { color: "var(--indigo-500)", fontWeight: 700, textDecoration: "none" };
+const ghostWide = { display: "block", width: "100%", marginTop: 12, padding: 10, fontSize: 13.5, fontWeight: 600, color: "var(--indigo-600)", background: "transparent", border: "none", cursor: "pointer" };
+const hOnb = { fontSize: 32, fontWeight: 800, letterSpacing: "-.035em", color: "var(--ink)", lineHeight: 1.2, margin: 0 };
+const pOnb = { fontSize: 16, color: "var(--body)", marginTop: 16, lineHeight: 1.6 };
+const guestBanner = { display: "flex", alignItems: "center", gap: 8, padding: "9px 20px", fontSize: 13, color: "var(--body)", background: "var(--indigo-50)", borderBottom: "1px solid var(--indigo-200)", flex: "none" };
+const overline = { fontSize: 11, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--muted)" };
+const eyebrow = { fontSize: 11.5, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--indigo-500)" };
+const newProjBtn = { display: "flex", alignItems: "center", justifyContent: "center", gap: 7, marginTop: 10, padding: 10, fontSize: 13.5, fontWeight: 600, color: "var(--indigo-600)", background: "var(--surface-card)", border: "1px solid var(--indigo-200)", borderRadius: "var(--radius-md)", cursor: "pointer" };
+const emptyTile = { width: 56, height: 56, borderRadius: "var(--radius-xl)", background: "var(--soft)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 4 };
+const statusChip = { fontSize: 12.5, fontWeight: 500, color: "var(--body)", background: "var(--soft)", border: "1px solid var(--line)", padding: "3px 10px", borderRadius: "var(--radius-pill)" };
+const colCount = { fontSize: 12, fontWeight: 700, color: "var(--muted)", background: "var(--soft)", borderRadius: "var(--radius-pill)", minWidth: 22, height: 22, display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "0 7px" };
+const iconBtnGhost = { width: 36, height: 36, border: "none", background: "transparent", color: "var(--muted)", borderRadius: "var(--radius-md)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" };
+const iconBtnSoft = { width: 36, height: 36, border: "1px solid var(--line)", background: "var(--soft)", color: "var(--body)", borderRadius: "var(--radius-md)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" };
+const xBtn = { width: 34, height: 34, border: "none", background: "transparent", color: "var(--muted)", borderRadius: "var(--radius-md)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" };
+const modalTitle = { fontSize: 18, fontWeight: 700, color: "var(--ink)", letterSpacing: "-.02em", margin: 0 };
+const fieldLbl = { display: "block", fontSize: 13, fontWeight: 600, color: "var(--ink)", marginBottom: 8 };
+const drawerLbl = { fontSize: 12, fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 10 };
+const dateField = { height: 40, width: "100%", padding: "0 12px", fontSize: 14, color: "var(--ink)", background: "var(--surface-card)", border: "1px solid var(--border-strong)", borderRadius: "var(--radius-sm)", outline: "none" };
+function colTool(variant) {
+  const base = { width: 24, height: 24, borderRadius: "var(--radius-xs)", display: "flex", alignItems: "center", justifyContent: "center" };
+  if (variant === "delete") return { ...base, border: "1px solid var(--focus-line)", color: "var(--focus)", cursor: "pointer" };
+  if (variant === "locked") return { ...base, border: "1px dashed var(--line)", color: "var(--border-strong)", cursor: "not-allowed" };
+  return { ...base, border: "1px solid var(--line)", color: "var(--muted)", cursor: "pointer" };
+}
+
+// ---------------- mount ----------------
+(function mount() {
+  if (!window.React || !window.ReactDOM || !window.FlowdeckDesignSystem_42881e) { setTimeout(mount, 50); return; }
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+})();
+</script>
+</body>
+</html>
