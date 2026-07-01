@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowdeck — Pitch Deck</title>
+<link rel="icon" href="flowdeck-design-system/assets/logo/flowdeck-symbol.svg">
+<link rel="stylesheet" href="flowdeck-design-system/tokens/fonts.css">
+<link rel="stylesheet" href="flowdeck-design-system/tokens/colors.css">
+<link rel="stylesheet" href="flowdeck-design-system/tokens/typography.css">
+<link rel="stylesheet" href="flowdeck-design-system/tokens/layout.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-sans);background:#0d0f1a;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+<!-- ============================ 표지 시안 A · 밝은 ============================ -->
+<section data-label="표지 A" data-speaker-notes="표지 시안 A(밝은). 둘 중 하나만 남기고 다른 하나는 우클릭으로 삭제하세요. 한 줄 정의: 솔로프리너가 지금 가장 중요한 한 가지에 집중하도록 돕는 우선순위 칸반.">
+  <div style="width:100%;height:100%;background:radial-gradient(120% 120% at 84% -8%, var(--indigo-50), var(--bg) 60%);font-family:var(--font-sans);display:flex;align-items:center;padding:0 120px">
+    <div style="display:flex;align-items:center;gap:80px;width:100%;max-width:1640px;margin:0 auto">
+
+      <div style="flex:1 1 50%;min-width:0">
+        <span style="display:inline-flex;align-items:flex-end;gap:13px;margin-bottom:38px">
+          <svg width="36" height="44" viewBox="0 0 42 52" fill="none" style="display:block">
+            <rect x="0" y="30" width="11" height="22" rx="3" fill="var(--indigo-200)"></rect>
+            <rect x="15.5" y="22" width="11" height="30" rx="3" fill="var(--indigo-400)"></rect>
+            <rect x="31" y="10" width="11" height="42" rx="3" fill="var(--indigo-500)"></rect>
+          </svg>
+          <span style="font:var(--fw-extrabold) 30px/1 var(--font-sans);letter-spacing:-0.02em;color:var(--ink)">Flowdeck<span style="color:var(--indigo-500)">.</span></span>
+        </span>
+        <div style="display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid var(--line);background:var(--surface-card);border-radius:var(--radius-pill);font-size:17px;font-weight:var(--fw-semibold);color:var(--muted)">
+          <span style="color:var(--focus)">◉</span> 솔로프리너를 위한 우선순위 칸반
+        </div>
+        <h1 style="margin:28px 0 0;font-weight:var(--fw-extrabold);font-size:82px;line-height:1.05;letter-spacing:-0.035em;color:var(--ink)">지금 가장 중요한<br><span style="color:var(--focus)">한 가지</span>에 집중하세요.</h1>
+        <p style="margin:30px 0 0;max-width:24em;font-size:26px;line-height:1.6;color:var(--body)">할 일을 늘어놓는 칸반이 아니라, <strong style="color:var(--ink);font-weight:var(--fw-semibold)">무엇부터 할지</strong> 정해 주는 칸반.</p>
+        <p style="margin:48px 0 0;font-size:18px;font-weight:var(--fw-semibold);letter-spacing:0.04em;color:var(--muted)">제품 소개 · Investor Pitch · 2026</p>
+      </div>
+
+      <div style="flex:1 1 50%;min-width:0">
+        <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-2xl);box-shadow:var(--shadow-lg);overflow:hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;background:var(--soft);border-bottom:1px solid var(--line)">
+            <div style="display:flex;align-items:center;gap:11px">
+              <span style="width:13px;height:13px;border-radius:50%;background:var(--indigo-500)"></span>
+              <span style="font-size:19px;font-weight:var(--fw-bold);color:var(--ink)">사이드 SaaS</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:18px">
+              <span style="font-size:16px;font-weight:var(--fw-semibold);color:var(--focus)">◉ 지금 집중 1개</span>
+              <span style="font-size:16px;color:var(--muted)">오늘 완료 1개</span>
+            </div>
+          </div>
+          <div style="padding:20px;background:var(--soft)">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+              <!-- To do -->
+              <div style="display:flex;flex-direction:column;gap:13px">
+                <div style="display:flex;align-items:center;gap:9px"><span style="font-size:15px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)">To do</span><span style="font-size:14px;font-weight:var(--fw-bold);color:var(--border-strong)">2</span></div>
+                <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:15px 16px">
+                  <div style="font-size:17px;font-weight:600;line-height:1.4;color:var(--ink)">랜딩 카피 다듬기</div>
+                  <div style="display:flex;align-items:center;gap:9px;margin-top:12px"><span style="display:inline-flex;align-items:center;padding:4px 11px;border-radius:6px;font-size:14px;font-weight:700;background:var(--indigo-50);color:var(--indigo-600)">P2</span></div>
+                </div>
+                <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:15px 16px">
+                  <div style="font-size:17px;font-weight:600;line-height:1.4;color:var(--ink)">가격 페이지 A/B 정리</div>
+                  <div style="display:flex;align-items:center;gap:9px;margin-top:12px"><span style="display:inline-flex;align-items:center;padding:4px 11px;border-radius:6px;font-size:14px;font-weight:700;background:#eef1f4;color:var(--muted)">P3</span></div>
+                </div>
+              </div>
+              <!-- Doing -->
+              <div style="display:flex;flex-direction:column;gap:13px">
+                <div style="display:flex;align-items:center;gap:9px"><span style="font-size:15px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)">Doing</span><span style="font-size:14px;font-weight:var(--fw-bold);color:var(--border-strong)">2</span></div>
+                <div style="background:var(--surface-card);border:2px solid var(--focus);border-radius:var(--radius-sm);box-shadow:var(--shadow-now);padding:14px 15px">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px"><div style="font-size:17px;font-weight:600;line-height:1.4;color:var(--ink)">투자자 미팅 자료 마감</div><span style="flex:none;display:inline-flex;align-items:center;padding:3px 9px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;letter-spacing:0.04em;color:#fff;background:var(--focus)">◉ NOW</span></div>
+                  <div style="display:flex;align-items:center;gap:9px;margin-top:12px"><span style="display:inline-flex;align-items:center;padding:4px 11px;border-radius:6px;font-size:14px;font-weight:700;background:var(--focus-soft);color:var(--focus)">P1</span><span style="font-size:14px;color:var(--muted)">마감 6/30</span></div>
+                </div>
+                <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:15px 16px;opacity:0.55">
+                  <div style="font-size:17px;font-weight:600;line-height:1.4;color:var(--ink)">온보딩 이메일 시퀀스</div>
+                  <div style="display:flex;align-items:center;gap:9px;margin-top:12px"><span style="display:inline-flex;align-items:center;padding:4px 11px;border-radius:6px;font-size:14px;font-weight:700;background:var(--indigo-50);color:var(--indigo-600)">P2</span></div>
+                </div>
+              </div>
+              <!-- Done -->
+              <div style="display:flex;flex-direction:column;gap:13px">
+                <div style="display:flex;align-items:center;gap:9px"><span style="font-size:15px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)">Done</span><span style="font-size:14px;font-weight:var(--fw-bold);color:var(--border-strong)">1</span></div>
+                <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:15px 16px">
+                  <div style="font-size:17px;font-weight:600;line-height:1.4;color:var(--muted);text-decoration:line-through">결제 연동 테스트</div>
+                  <div style="display:flex;align-items:center;gap:9px;margin-top:12px"><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:6px;font-size:14px;font-weight:700;background:var(--success-bg);color:var(--success)">✓ 완료</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 표지 시안 B · 다크 ============================ -->
+
+
+<!-- ============================ 문제 ============================ -->
+<section data-label="문제" data-speaker-notes="솔로프리너의 핵심 페인포인트 5가지. 우선순위를 정해줄 상사·동료가 없고, 혼자 모든 역할을 떠안아 몰입이 깨진다. 기존 도구는 기능이 너무 많다.">
+  <div style="width:100%;height:100%;background:var(--bg);font-family:var(--font-sans);padding:90px 120px;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:18px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--focus)">The Problem</div>
+    <h2 style="margin:16px 0 0;font-weight:var(--fw-extrabold);font-size:56px;line-height:1.15;letter-spacing:-0.03em;color:var(--ink);max-width:24em">할 일이 많은 게 아니라, <span style="color:var(--indigo-500)">무엇부터 할지</span> 모르는 게 문제다.</h2>
+    <p style="margin:18px 0 0;font-size:23px;color:var(--muted);max-width:38em">솔로프리너에게는 우선순위를 정해줄 상사도, 피드백을 줄 동료도 없다.</p>
+
+    <div style="margin-top:52px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px">
+      <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:28px 24px;display:flex;flex-direction:column">
+        <span style="font-size:15px;font-weight:var(--fw-extrabold);letter-spacing:0.05em;color:var(--focus)">P1</span>
+        <h3 style="margin:14px 0 10px;font-size:22px;font-weight:var(--fw-bold);line-height:1.3;color:var(--ink)">무엇부터 할지 모른다</h3>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:var(--body)">우선순위를 정해줄 상사·동료가 없다.</p>
+      </div>
+      <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:28px 24px;display:flex;flex-direction:column">
+        <span style="font-size:15px;font-weight:var(--fw-extrabold);letter-spacing:0.05em;color:var(--focus)">P2</span>
+        <h3 style="margin:14px 0 10px;font-size:22px;font-weight:var(--fw-bold);line-height:1.3;color:var(--ink)">몰입이 깨진다</h3>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:var(--body)">진행 중인 일이 분산돼, 혼자 모든 역할을 동시에 떠안는다.</p>
+      </div>
+      <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:28px 24px;display:flex;flex-direction:column">
+        <span style="font-size:15px;font-weight:var(--fw-extrabold);letter-spacing:0.05em;color:var(--focus)">P3</span>
+        <h3 style="margin:14px 0 10px;font-size:22px;font-weight:var(--fw-bold);line-height:1.3;color:var(--ink)">기능이 너무 많다</h3>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:var(--body)">도구 학습보다 일할 시간이 필요하다.</p>
+      </div>
+      <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:28px 24px;display:flex;flex-direction:column">
+        <span style="font-size:15px;font-weight:var(--fw-extrabold);letter-spacing:0.05em;color:var(--focus)">P4</span>
+        <h3 style="margin:14px 0 10px;font-size:22px;font-weight:var(--fw-bold);line-height:1.3;color:var(--ink)">성취 리듬을 못 느낀다</h3>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:var(--body)">완료를 짚어 피드백을 줄 사람이 없다.</p>
+      </div>
+      <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:28px 24px;display:flex;flex-direction:column">
+        <span style="font-size:15px;font-weight:var(--fw-extrabold);letter-spacing:0.05em;color:var(--focus)">P5</span>
+        <h3 style="margin:14px 0 10px;font-size:22px;font-weight:var(--fw-bold);line-height:1.3;color:var(--ink)">맥락이 뒤섞인다</h3>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:var(--body)">여러 일이 한 보드에 섞여 전환 비용이 크다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 인사이트 ============================ -->
+<section data-label="인사이트" data-speaker-notes="제품 철학의 핵심 한 문장. 기존 칸반은 일을 늘어놓는 데, Flowdeck는 무엇 하나에 집중할지 정하는 데 초점이 있다.">
+  <div style="width:100%;height:100%;background:var(--soft);font-family:var(--font-sans);padding:0 130px;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:18px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-500)">Our Insight</div>
+    <p style="margin:30px 0 0;font-weight:var(--fw-extrabold);font-size:74px;line-height:1.18;letter-spacing:-0.035em;color:var(--ink);max-width:18em">기존 칸반은 <span style="color:var(--muted)">할 일을 늘어놓는다.</span><br>Flowdeck는 <span style="color:var(--focus)">지금 무엇 하나</span>에<br>집중할지 정해 준다.</p>
+    <p style="margin:44px 0 0;font-size:25px;line-height:1.6;color:var(--body);max-width:34em">진행 중(Doing) 태스크 중에서도 단 하나의 <span style="color:var(--focus);font-weight:var(--fw-semibold)">◉ NOW</span>를 시각적으로 도드라지게 — 멀티태스킹의 유혹을 줄이고 몰입(flow)을 지킨다.</p>
+  </div>
+</section>
+
+<!-- ============================ 솔루션 / 철학 ============================ -->
+<section data-label="솔루션" data-speaker-notes="제품 철학 3축: 우선순위가 먼저다, 집중을 디자인한다, 흐름을 끊지 않는다. 모든 화면이 '지금 무엇이 가장 중요한가'에 답한다.">
+  <div style="width:100%;height:100%;background:var(--bg);font-family:var(--font-sans);padding:90px 120px;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:18px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-500)">The Solution</div>
+    <h2 style="margin:16px 0 0;font-weight:var(--fw-extrabold);font-size:56px;line-height:1.12;letter-spacing:-0.03em;color:var(--ink);max-width:22em"><span style="color:var(--indigo-500)">Flowdeck</span> — 솔로프리너를 위한 우선순위 중심 칸반.</h2>
+    <p style="margin:18px 0 0;font-size:23px;color:var(--body);max-width:40em">세 가지 원칙이 모든 화면을 관통한다.</p>
+
+    <div style="margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+      <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:38px 34px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:var(--radius-md);background:var(--soft);font-size:22px;font-weight:var(--fw-extrabold);color:var(--muted)">01</span>
+        <h3 style="margin:24px 0 12px;font-size:28px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">우선순위가 먼저다</h3>
+        <p style="margin:0;font-size:19px;line-height:1.6;color:var(--body)">모든 화면이 “지금 무엇이 가장 중요한가”에 답한다.</p>
+      </div>
+      <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:38px 34px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:var(--radius-md);background:var(--focus-soft);font-size:22px;color:var(--focus)">◉</span>
+        <h3 style="margin:24px 0 12px;font-size:28px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">집중을 디자인한다</h3>
+        <p style="margin:0;font-size:19px;line-height:1.6;color:var(--body)">보드당 단 하나의 NOW. 나머지는 조용히 물러난다.</p>
+      </div>
+      <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:38px 34px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:var(--radius-md);background:var(--soft);font-size:22px;font-weight:var(--fw-extrabold);color:var(--muted)">03</span>
+        <h3 style="margin:24px 0 12px;font-size:28px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">흐름을 끊지 않는다</h3>
+        <p style="margin:0;font-size:19px;line-height:1.6;color:var(--body)">최소 클릭, 빠른 반응, 키보드와 명확한 CTA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ NOW · 핵심 차별점 (다크) ============================ -->
+<section data-label="NOW 차별점" data-speaker-notes="핵심 차별 기능. NOW는 프로젝트 보드당 단 하나. 새로 지정하면 기존 NOW가 자동 해제된다. NOW 카드는 Focus 컬러 테두리 + 뱃지, 같은 컬럼의 비-NOW 카드는 디밍 처리된다. Focus 컬러는 오직 NOW에만 쓴다.">
+  <div style="width:100%;height:100%;background:radial-gradient(130% 130% at 16% 20%, var(--indigo-600), var(--indigo-700) 52%, #16142f);font-family:var(--font-sans);padding:90px 120px;display:flex;align-items:center;gap:80px">
+    <div style="flex:1 1 46%;min-width:0">
+      <div style="display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(255,255,255,0.22);border-radius:var(--radius-pill);font-size:16px;font-weight:var(--fw-bold);letter-spacing:0.1em;text-transform:uppercase;color:var(--focus)">핵심 차별점</div>
+      <h2 style="margin:26px 0 0;font-weight:var(--fw-extrabold);font-size:74px;line-height:1.04;letter-spacing:-0.035em;color:#fff"><span style="color:var(--focus)">◉ NOW</span> — 지금<br>집중할 단 하나.</h2>
+      <p style="margin:30px 0 0;font-size:24px;line-height:1.6;color:#c7d2fe;max-width:24em">진행 중인 일이 여러 개여도, 보드당 NOW는 하나. 새로 지정하면 기존 NOW는 자동으로 풀린다.</p>
+      <div style="margin-top:38px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:14px;font-size:20px;color:#e0e3ff"><span style="color:var(--focus);font-size:22px">◉</span> Focus 컬러 테두리 + “NOW” 뱃지로 단번에 인지</div>
+        <div style="display:flex;align-items:center;gap:14px;font-size:20px;color:#e0e3ff"><span style="color:var(--focus);font-size:22px">◉</span> 같은 컬럼의 비-NOW 카드는 디밍 처리</div>
+        <div style="display:flex;align-items:center;gap:14px;font-size:20px;color:#e0e3ff"><span style="color:var(--focus);font-size:22px">◉</span> 보드 진입 후 3초 안에 “지금 할 일”을 인지</div>
+      </div>
+    </div>
+
+    <div style="flex:1 1 54%;min-width:0;display:flex;justify-content:center">
+      <div style="width:100%;max-width:520px;display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;align-items:center;gap:11px;color:#a5b4fc"><span style="font-size:16px;font-weight:var(--fw-bold);letter-spacing:0.06em;text-transform:uppercase">Doing</span><span style="font-size:15px;font-weight:var(--fw-bold);color:#7d84c4">3</span></div>
+        <!-- NOW card -->
+        <div style="background:#fff;border:3px solid var(--focus);border-radius:var(--radius-lg);box-shadow:0 18px 50px rgba(255,93,59,0.34);padding:26px 28px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+            <div style="font-size:26px;font-weight:var(--fw-bold);line-height:1.3;color:var(--ink)">투자자 미팅 자료 마감</div>
+            <span style="flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:var(--radius-pill);font-size:15px;font-weight:700;letter-spacing:0.05em;color:#fff;background:var(--focus)">◉ NOW</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:18px"><span style="display:inline-flex;align-items:center;padding:6px 14px;border-radius:6px;font-size:16px;font-weight:700;background:var(--focus-soft);color:var(--focus)">P1</span><span style="font-size:17px;color:var(--muted)">마감 6/30 (화)</span></div>
+        </div>
+        <!-- dimmed -->
+        <div style="background:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:var(--radius-lg);padding:22px 26px;opacity:0.4">
+          <div style="font-size:22px;font-weight:600;color:var(--ink)">온보딩 이메일 시퀀스</div>
+          <div style="margin-top:14px"><span style="display:inline-flex;align-items:center;padding:5px 13px;border-radius:6px;font-size:15px;font-weight:700;background:var(--indigo-50);color:var(--indigo-600)">P2</span></div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:var(--radius-lg);padding:22px 26px;opacity:0.4">
+          <div style="font-size:22px;font-weight:600;color:var(--ink)">고객 문의 응대 정리</div>
+          <div style="margin-top:14px"><span style="display:inline-flex;align-items:center;padding:5px 13px;border-radius:6px;font-size:15px;font-weight:700;background:#eef1f4;color:var(--muted)">P3</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 작동 방식 ============================ -->
+<section data-label="작동 방식" data-speaker-notes="3 스텝: 프로젝트 만들기 → 우선순위 정하기(P1~P3 자동 정렬) → NOW 하나 지정하고 집중.">
+  <div style="width:100%;height:100%;background:var(--bg);font-family:var(--font-sans);padding:90px 120px;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:18px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-500)">How it works</div>
+    <h2 style="margin:16px 0 0;font-weight:var(--fw-extrabold);font-size:56px;letter-spacing:-0.03em;color:var(--ink)">세 걸음이면 충분하다</h2>
+
+    <div style="margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px">
+      <div style="padding-top:28px;border-top:3px solid var(--ink)">
+        <div style="font-weight:var(--fw-extrabold);font-size:64px;letter-spacing:-0.03em;color:var(--ink);line-height:1">1</div>
+        <h3 style="margin:22px 0 12px;font-size:30px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">프로젝트 만들기</h3>
+        <p style="margin:0;font-size:20px;line-height:1.6;color:var(--body)">클라이언트별·주제별로 보드를 나눠 시작한다. 각 프로젝트는 독립된 칸반 하나.</p>
+      </div>
+      <div style="padding-top:28px;border-top:3px solid var(--ink)">
+        <div style="font-weight:var(--fw-extrabold);font-size:64px;letter-spacing:-0.03em;color:var(--ink);line-height:1">2</div>
+        <h3 style="margin:22px 0 12px;font-size:30px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">우선순위 정하기</h3>
+        <p style="margin:0;font-size:20px;line-height:1.6;color:var(--body)">P1~P3만 매기면 중요한 일이 알아서 위로, 마감 임박순으로 정렬된다.</p>
+      </div>
+      <div style="padding-top:28px;border-top:3px solid var(--focus)">
+        <div style="font-weight:var(--fw-extrabold);font-size:64px;letter-spacing:-0.03em;color:var(--focus);line-height:1">3</div>
+        <h3 style="margin:22px 0 12px;font-size:30px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">NOW 지정하고 집중</h3>
+        <p style="margin:0;font-size:20px;line-height:1.6;color:var(--body)">Doing에서 ◉ 하나만 정하면, 나머지는 물러나고 그 일에 몰입한다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 제품: 메인 보드 ============================ -->
+<section data-label="제품·보드" data-speaker-notes="핵심 화면 S3 메인 보드. 상단 메인 CTA [+ 할 일 추가], 3컬럼(To do/Doing/Done), 카드 드래그 이동, NOW 토글. 'N' 키로 추가 모달.">
+  <div style="width:100%;height:100%;background:var(--soft);font-family:var(--font-sans);padding:72px 110px;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px">
+      <div>
+        <div style="font-size:17px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-500)">The Product</div>
+        <h2 style="margin:14px 0 0;font-weight:var(--fw-extrabold);font-size:50px;letter-spacing:-0.03em;color:var(--ink)">메인 보드 — 칸반 + NOW 집중</h2>
+      </div>
+      <p style="font-size:20px;color:var(--muted);max-width:20em;text-align:right">명확한 메인 CTA로 추가, 드래그로 이동, NOW로 집중.</p>
+    </div>
+
+    <div style="flex:1;min-height:0;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-2xl);box-shadow:var(--shadow-lg);overflow:hidden;display:flex;flex-direction:column">
+      <!-- top bar -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 26px;background:var(--surface-card);border-bottom:1px solid var(--line)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-sm);color:var(--muted)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 18l-6-6 6-6"></path></svg></span>
+          <span style="width:12px;height:12px;border-radius:50%;background:#4f46e5"></span>
+          <span style="font-size:21px;font-weight:var(--fw-bold);color:var(--ink)">런칭 준비</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="width:38px;height:38px;border:1px solid var(--line);background:var(--soft);border-radius:var(--radius-md);display:inline-flex;align-items:center;justify-content:center;color:var(--body)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 19px;border-radius:var(--radius-md);background:var(--indigo-500);color:#fff;font-size:16px;font-weight:var(--fw-semibold)">+ 할 일 추가</span>
+        </div>
+      </div>
+      <!-- board -->
+      <div style="flex:1;min-height:0;padding:24px;background:var(--soft);display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+        <!-- To do -->
+        <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:9px;padding:0 4px;margin-bottom:2px"><span style="font-size:14px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)">To do</span><span style="display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:var(--radius-pill);background:var(--soft);font-size:13px;font-weight:var(--fw-bold);color:var(--muted)">3</span></div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:15px 16px">
+            <div style="font-size:18px;font-weight:600;line-height:1.4;color:var(--ink)">랜딩 페이지 카피 다듬기</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:13px"><span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--radius-xs);font-size:14px;font-weight:var(--fw-semibold);background:var(--p2-bg);color:var(--p2-fg)"><span style="width:7px;height:7px;border-radius:50%;background:currentColor"></span>2순위</span><span style="font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums">마감 7/02</span></div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:15px 16px">
+            <div style="font-size:18px;font-weight:600;line-height:1.4;color:var(--ink)">가격 페이지 A/B 안 정리</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:13px"><span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--radius-xs);font-size:14px;font-weight:var(--fw-semibold);background:var(--p3-bg);color:var(--p3-fg)"><span style="width:7px;height:7px;border-radius:50%;background:currentColor"></span>3순위</span></div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:15px 16px">
+            <div style="font-size:18px;font-weight:600;line-height:1.4;color:var(--ink)">베타 피드백 취합</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:13px"><span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--radius-xs);font-size:14px;font-weight:var(--fw-semibold);background:var(--p3-bg);color:var(--p3-fg)"><span style="width:7px;height:7px;border-radius:50%;background:currentColor"></span>3순위</span></div>
+          </div>
+        </div>
+        <!-- Doing -->
+        <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:9px;padding:0 4px;margin-bottom:2px"><span style="font-size:14px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)">Doing</span><span style="display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:var(--radius-pill);background:var(--soft);font-size:13px;font-weight:var(--fw-bold);color:var(--muted)">2</span></div>
+          <div style="background:#fff;border:2px solid var(--focus);border-radius:var(--radius-sm);box-shadow:var(--shadow-now);padding:14px 15px">
+            <div style="font-size:18px;font-weight:600;line-height:1.4;color:var(--ink)">투자자 미팅 자료 마감</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:13px"><span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--radius-xs);font-size:14px;font-weight:var(--fw-semibold);background:var(--p1-bg);color:var(--p1-fg)"><span style="width:7px;height:7px;border-radius:50%;background:currentColor"></span>1순위</span><span style="font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums">마감 6/30</span><span style="margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;letter-spacing:0.04em;color:#fff;background:var(--focus);border:1px solid var(--focus)">◉ NOW</span></div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:15px 16px">
+            <div style="font-size:18px;font-weight:600;line-height:1.4;color:var(--ink)">고객 온보딩 이메일 시퀀스</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:13px"><span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--radius-xs);font-size:14px;font-weight:var(--fw-semibold);background:var(--p2-bg);color:var(--p2-fg)"><span style="width:7px;height:7px;border-radius:50%;background:currentColor"></span>2순위</span><span style="margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;letter-spacing:0.04em;color:var(--focus);background:var(--focus-tint);border:1px solid var(--focus-line)">◉ NOW</span></div>
+          </div>
+        </div>
+        <!-- Done -->
+        <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:9px;padding:0 4px;margin-bottom:2px"><span style="font-size:14px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)">Done</span><span style="display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:var(--radius-pill);background:var(--soft);font-size:13px;font-weight:var(--fw-bold);color:var(--muted)">1</span></div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:15px 16px">
+            <div style="font-size:18px;font-weight:600;line-height:1.4;color:var(--ink)">결제 연동 테스트</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:13px"><span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--radius-xs);font-size:14px;font-weight:var(--fw-semibold);background:var(--success-bg);color:var(--success)"><span style="width:7px;height:7px;border-radius:50%;background:currentColor"></span>완료</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 제품: 프로젝트 허브 ============================ -->
+<section data-label="제품·허브" data-speaker-notes="S2 프로젝트 허브. 여러 프로젝트를 프로젝트 단위로 분리해 맥락 전환 비용을 줄인다. 보조 페르소나 '민'(프리랜서 디자이너)의 핵심 니즈.">
+  <div style="width:100%;height:100%;background:var(--bg);font-family:var(--font-sans);padding:90px 120px;display:flex;align-items:center;gap:72px">
+    <div style="flex:1 1 42%;min-width:0">
+      <div style="font-size:18px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-500)">The Product</div>
+      <h2 style="margin:16px 0 0;font-weight:var(--fw-extrabold);font-size:54px;line-height:1.1;letter-spacing:-0.03em;color:var(--ink)">프로젝트 단위로<br>일을 분리한다</h2>
+      <p style="margin:24px 0 0;font-size:23px;line-height:1.6;color:var(--body);max-width:24em">클라이언트와 사이드 프로젝트를 각각의 보드로. 보드마다 NOW는 하나씩 — 맥락 전환 비용을 줄인다.</p>
+      <div style="margin-top:34px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;gap:13px;font-size:20px;color:var(--body)"><span style="color:var(--indigo-500);font-weight:700">·</span> 프로젝트별 색상 · 카드 수 · 진행률 요약</div>
+        <div style="display:flex;align-items:center;gap:13px;font-size:20px;color:var(--body)"><span style="color:var(--indigo-500);font-weight:700">·</span> 카드 목록 일괄 보기 · 인라인 수정 · 추가</div>
+        <div style="display:flex;align-items:center;gap:13px;font-size:20px;color:var(--body)"><span style="color:var(--indigo-500);font-weight:700">·</span> 가입 없이 로컬 저장, 로그인 시 동기화</div>
+      </div>
+    </div>
+
+    <div style="flex:1 1 58%;min-width:0">
+      <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-2xl);box-shadow:var(--shadow-lg);overflow:hidden;display:flex;height:560px">
+        <!-- project list -->
+        <div style="width:300px;flex:none;background:var(--soft);border-right:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 8px 8px"><span style="font-size:14px;font-weight:var(--fw-bold);letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)">프로젝트</span><span style="font-size:14px;color:var(--muted)">3</span></div>
+          <div style="display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:var(--radius-md);background:#fff;border:1px solid var(--indigo-200);box-shadow:var(--shadow-xs)">
+            <span style="width:11px;height:11px;border-radius:50%;background:#4f46e5;flex:none"></span>
+            <div style="flex:1;min-width:0;font-size:18px;font-weight:var(--fw-bold);color:var(--ink)">런칭 준비</div>
+            <span style="font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums">17%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:var(--radius-md)">
+            <span style="width:11px;height:11px;border-radius:50%;background:#ff5d3b;flex:none"></span>
+            <div style="flex:1;min-width:0;font-size:18px;font-weight:var(--fw-semibold);color:var(--body)">카페 리브랜딩</div>
+            <span style="font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums">33%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:var(--radius-md)">
+            <span style="width:11px;height:11px;border-radius:50%;background:#1f9d6b;flex:none"></span>
+            <div style="flex:1;min-width:0;font-size:18px;font-weight:var(--fw-semibold);color:var(--body)">뉴스레터</div>
+            <span style="font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums">0%</span>
+          </div>
+          <div style="margin-top:6px;display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:var(--radius-md);border:1px solid var(--indigo-200);color:var(--indigo-600);font-size:15px;font-weight:var(--fw-semibold)">+ 새 프로젝트</div>
+        </div>
+        <!-- card manage -->
+        <div style="flex:1;min-width:0;padding:22px 26px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px">
+            <div>
+              <div style="font-size:12px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-500)">카드 관리</div>
+              <div style="font-size:24px;font-weight:var(--fw-extrabold);letter-spacing:-0.02em;color:var(--ink);margin-top:4px">런칭 준비</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="padding:9px 16px;border-radius:var(--radius-md);border:1px solid var(--border-strong);font-size:15px;font-weight:var(--fw-semibold);color:var(--ink)">+ 할 일 추가</span>
+              <span style="padding:9px 16px;border-radius:var(--radius-md);background:var(--indigo-500);color:#fff;font-size:15px;font-weight:var(--fw-semibold)">보드 열기 →</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 80px 76px 66px;gap:10px;padding:0 12px 9px;font-size:12px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)"><span>제목</span><span>우선순위</span><span>상태</span><span>마감</span></div>
+          <div style="display:flex;flex-direction:column">
+            <div style="display:grid;grid-template-columns:1fr 80px 76px 66px;gap:10px;align-items:center;padding:12px 12px;border-bottom:1px solid var(--line)"><span style="font-size:16px;font-weight:600;color:var(--ink)"><span style="color:var(--focus);margin-right:7px">◉</span>투자자 미팅 자료 마감</span><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:var(--radius-xs);font-size:13px;font-weight:var(--fw-semibold);background:var(--p1-bg);color:var(--p1-fg);justify-self:start"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>1순위</span><span style="font-size:14px;color:var(--body)">Doing</span><span style="font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums">6/30</span></div>
+            <div style="display:grid;grid-template-columns:1fr 80px 76px 66px;gap:10px;align-items:center;padding:12px 12px;border-bottom:1px solid var(--line)"><span style="font-size:16px;font-weight:600;color:var(--ink)">고객 온보딩 이메일 시퀀스</span><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:var(--radius-xs);font-size:13px;font-weight:var(--fw-semibold);background:var(--p2-bg);color:var(--p2-fg);justify-self:start"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>2순위</span><span style="font-size:14px;color:var(--body)">Doing</span><span style="font-size:14px;color:var(--muted)">—</span></div>
+            <div style="display:grid;grid-template-columns:1fr 80px 76px 66px;gap:10px;align-items:center;padding:12px 12px;border-bottom:1px solid var(--line)"><span style="font-size:16px;font-weight:600;color:var(--ink)">랜딩 페이지 카피 다듬기</span><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:var(--radius-xs);font-size:13px;font-weight:var(--fw-semibold);background:var(--p2-bg);color:var(--p2-fg);justify-self:start"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>2순위</span><span style="font-size:14px;color:var(--body)">To do</span><span style="font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums">7/02</span></div>
+            <div style="display:grid;grid-template-columns:1fr 80px 76px 66px;gap:10px;align-items:center;padding:12px 12px;border-bottom:1px solid var(--line)"><span style="font-size:16px;font-weight:600;color:var(--muted);text-decoration:line-through">결제 연동 테스트</span><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:var(--radius-xs);font-size:13px;font-weight:var(--fw-semibold);background:var(--success-bg);color:var(--success);justify-self:start"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>완료</span><span style="font-size:14px;color:var(--body)">Done</span><span style="font-size:14px;color:var(--muted)">—</span></div>
+            <div style="display:grid;grid-template-columns:1fr 80px 76px 66px;gap:10px;align-items:center;padding:12px 12px;border-bottom:1px solid var(--line)"><span style="font-size:16px;font-weight:600;color:var(--ink)">가격 페이지 A/B 안 정리</span><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:var(--radius-xs);font-size:13px;font-weight:var(--fw-semibold);background:var(--p3-bg);color:var(--p3-fg);justify-self:start"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>3순위</span><span style="font-size:14px;color:var(--body)">To do</span><span style="font-size:14px;color:var(--muted)">—</span></div>
+            <div style="display:grid;grid-template-columns:1fr 80px 76px 66px;gap:10px;align-items:center;padding:12px 12px"><span style="font-size:16px;font-weight:600;color:var(--ink)">베타 피드백 취합</span><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:var(--radius-xs);font-size:13px;font-weight:var(--fw-semibold);background:var(--p3-bg);color:var(--p3-fg);justify-self:start"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>3순위</span><span style="font-size:14px;color:var(--body)">To do</span><span style="font-size:14px;color:var(--muted)">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 핵심 기능 ============================ -->
+<section data-label="핵심 기능" data-speaker-notes="MVP 기능 요약. NOW 집중, 우선순위 자동 정렬, 프로젝트별 보드, 추가 모달, 삭제 확인, 게스트+로그인. 기능이 많은 게 아니라 집중에 필요한 것만.">
+  <div style="width:100%;height:100%;background:var(--soft);font-family:var(--font-sans);padding:90px 120px;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:18px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-500)">Key Features</div>
+    <h2 style="margin:16px 0 0;font-weight:var(--fw-extrabold);font-size:54px;letter-spacing:-0.03em;color:var(--ink)">집중을 지키는 데 필요한 것만</h2>
+
+    <div style="margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:20px">
+      <div style="background:#fff;border:1px solid var(--focus-line);border-radius:var(--radius-xl);box-shadow:var(--shadow-now);padding:30px 30px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:var(--radius-md);background:var(--focus-soft);color:var(--focus);font-size:24px">◉</span>
+        <h3 style="margin:18px 0 8px;font-size:25px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">NOW 집중</h3>
+        <p style="margin:0;font-size:18px;line-height:1.55;color:var(--body)">진행 중 중 <em style="font-style:normal;color:var(--focus);font-weight:var(--fw-semibold)">단 하나</em>만 Focus 컬러로 강조.</p>
+      </div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:30px 30px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600);font-size:24px;font-weight:var(--fw-extrabold)">↑</span>
+        <h3 style="margin:18px 0 8px;font-size:25px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">우선순위 자동 정렬</h3>
+        <p style="margin:0;font-size:18px;line-height:1.55;color:var(--body)">P1~P3 → 마감 임박순으로 늘 위로.</p>
+      </div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:30px 30px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600);font-size:24px;font-weight:var(--fw-extrabold)">▦</span>
+        <h3 style="margin:18px 0 8px;font-size:25px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">프로젝트별 보드</h3>
+        <p style="margin:0;font-size:18px;line-height:1.55;color:var(--body)">클라이언트·사이드 프로젝트를 따로. NOW는 보드마다 하나.</p>
+      </div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:30px 30px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600);font-size:24px;font-weight:var(--fw-extrabold)">+</span>
+        <h3 style="margin:18px 0 8px;font-size:25px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">추가 모달 · 키보드</h3>
+        <p style="margin:0;font-size:18px;line-height:1.55;color:var(--body)">메인 CTA 또는 <span style="font-family:var(--font-mono);font-size:16px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 7px">N</span> 으로 한 번에 추가.</p>
+      </div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:30px 30px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600);font-size:24px;font-weight:var(--fw-extrabold)">⤺</span>
+        <h3 style="margin:18px 0 8px;font-size:25px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">삭제 확인 · Undo</h3>
+        <p style="margin:0;font-size:18px;line-height:1.55;color:var(--body)">실수 삭제 방지 컨펌, 5초 되돌리기 토스트.</p>
+      </div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:30px 30px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600);font-size:24px;font-weight:var(--fw-extrabold)">☁</span>
+        <h3 style="margin:18px 0 8px;font-size:25px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">게스트 + 동기화</h3>
+        <p style="margin:0;font-size:18px;line-height:1.55;color:var(--body)">로그인 없이 로컬 체험, 가입 시 무손실 이관.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 타깃 사용자 ============================ -->
+<section data-label="타깃" data-speaker-notes="주 페르소나 지수(인디 메이커, 1인 SaaS), 보조 페르소나 민(프리랜서 디자이너, 여러 클라이언트 동시). 솔로프리너는 1~5개 프로젝트를 동시에 관리한다고 가정.">
+  <div style="width:100%;height:100%;background:var(--bg);font-family:var(--font-sans);padding:90px 120px;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:18px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-500)">Who it's for</div>
+    <h2 style="margin:16px 0 0;font-weight:var(--fw-extrabold);font-size:54px;letter-spacing:-0.03em;color:var(--ink)">혼자 모든 역할을 떠안는 사람</h2>
+
+    <div style="margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+      <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-2xl);box-shadow:var(--shadow-sm);padding:42px 40px">
+        <div style="display:flex;align-items:center;gap:18px">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--indigo-500);color:#fff;font-size:26px;font-weight:var(--fw-extrabold)">지</span>
+          <div><div style="font-size:27px;font-weight:var(--fw-bold);color:var(--ink)">지수 · 인디 메이커</div><div style="font-size:18px;color:var(--muted)">30대 초반 · 1인 SaaS 개발/운영</div></div>
+        </div>
+        <p style="margin:26px 0 0;font-size:20px;line-height:1.6;color:var(--body)"><strong style="color:var(--ink);font-weight:var(--fw-semibold)">니즈</strong> — 오늘 가장 임팩트 있는 일 하나에 몰입하고 싶다.</p>
+        <p style="margin:14px 0 0;font-size:20px;line-height:1.6;color:var(--body)"><strong style="color:var(--ink);font-weight:var(--fw-semibold)">좌절</strong> — 노션은 자유도가 높아 오히려 정리에 시간을 쓴다.</p>
+      </div>
+      <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-2xl);box-shadow:var(--shadow-sm);padding:42px 40px">
+        <div style="display:flex;align-items:center;gap:18px">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#1f9d6b;color:#fff;font-size:26px;font-weight:var(--fw-extrabold)">민</span>
+          <div><div style="font-size:27px;font-weight:var(--fw-bold);color:var(--ink)">민 · 프리랜서 디자이너</div><div style="font-size:18px;color:var(--muted)">여러 클라이언트 프로젝트 동시 진행</div></div>
+        </div>
+        <p style="margin:26px 0 0;font-size:20px;line-height:1.6;color:var(--body)"><strong style="color:var(--ink);font-weight:var(--fw-semibold)">니즈</strong> — 프로젝트별로 보드를 나누되, 마감 임박한 것부터 위로 올라오면 좋겠다.</p>
+        <p style="margin:14px 0 0;font-size:20px;line-height:1.6;color:var(--body)"><strong style="color:var(--ink);font-weight:var(--fw-semibold)">가정</strong> — 솔로프리너는 동시에 1~5개 프로젝트를 굴린다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 지표 & 목표 ============================ -->
+<section data-label="지표" data-speaker-notes="성공 지표. NOW 사용률 60%+ 주간(핵심 차별점 검증), 첫 태스크까지 30초 이내, 프로젝트 2개+ 생성 40%+, W1 재방문 35%+.">
+  <div style="width:100%;height:100%;background:var(--soft);font-family:var(--font-sans);padding:90px 120px;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:18px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-500)">Success Metrics</div>
+    <h2 style="margin:16px 0 0;font-weight:var(--fw-extrabold);font-size:54px;letter-spacing:-0.03em;color:var(--ink)">무엇으로 성공을 측정하는가</h2>
+
+    <div style="margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px">
+      <div style="background:#fff;border:1px solid var(--focus-line);border-radius:var(--radius-xl);box-shadow:var(--shadow-now);padding:34px 30px;display:flex;flex-direction:column">
+        <div style="font-weight:var(--fw-extrabold);font-size:58px;letter-spacing:-0.03em;color:var(--focus);line-height:1">60%+</div>
+        <h3 style="margin:18px 0 8px;font-size:21px;font-weight:var(--fw-bold);color:var(--ink)">NOW 기능 주간 사용률</h3>
+        <p style="margin:auto 0 0;font-size:16px;line-height:1.5;color:var(--muted)">핵심 차별점 검증</p>
+      </div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:34px 30px;display:flex;flex-direction:column">
+        <div style="font-weight:var(--fw-extrabold);font-size:58px;letter-spacing:-0.03em;color:var(--indigo-500);line-height:1">30초</div>
+        <h3 style="margin:18px 0 8px;font-size:21px;font-weight:var(--fw-bold);color:var(--ink)">첫 태스크 생성까지</h3>
+        <p style="margin:auto 0 0;font-size:16px;line-height:1.5;color:var(--muted)">빠른 첫 경험</p>
+      </div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:34px 30px;display:flex;flex-direction:column">
+        <div style="font-weight:var(--fw-extrabold);font-size:58px;letter-spacing:-0.03em;color:var(--indigo-500);line-height:1">40%+</div>
+        <h3 style="margin:18px 0 8px;font-size:21px;font-weight:var(--fw-bold);color:var(--ink)">프로젝트 2개+ 생성</h3>
+        <p style="margin:auto 0 0;font-size:16px;line-height:1.5;color:var(--muted)">프로젝트 단위 가치 검증</p>
+      </div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:34px 30px;display:flex;flex-direction:column">
+        <div style="font-weight:var(--fw-extrabold);font-size:58px;letter-spacing:-0.03em;color:var(--indigo-500);line-height:1">35%+</div>
+        <h3 style="margin:18px 0 8px;font-size:21px;font-weight:var(--fw-bold);color:var(--ink)">주간 재방문율 (W1)</h3>
+        <p style="margin:auto 0 0;font-size:16px;line-height:1.5;color:var(--muted)">습관화</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 로드맵 ============================ -->
+<section data-label="로드맵" data-speaker-notes="릴리스 계획. MVP(v2.0): 다중 프로젝트·NOW·CRUD·게스트+로그인. v2.1: 마감 알림·다크모드·아카이브. v2.2: 반복 태스크·주간 회고. Later: 팀·연동·모바일 앱.">
+  <div style="width:100%;height:100%;background:var(--bg);font-family:var(--font-sans);padding:90px 120px;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:18px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-500)">Roadmap</div>
+    <h2 style="margin:16px 0 0;font-weight:var(--fw-extrabold);font-size:54px;letter-spacing:-0.03em;color:var(--ink)">집중 먼저, 확장은 다음</h2>
+
+    <div style="margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);gap:0">
+      <div style="position:relative;padding:0 28px 0 0">
+        <div style="display:flex;align-items:center;gap:12px"><span style="width:16px;height:16px;border-radius:50%;background:var(--focus)"></span><div style="flex:1;height:3px;background:var(--line)"></div></div>
+        <div style="margin-top:24px;display:inline-block;padding:5px 14px;border-radius:var(--radius-pill);background:var(--focus-soft);color:var(--focus);font-size:16px;font-weight:var(--fw-bold)">MVP · v2.0</div>
+        <p style="margin:18px 0 0;font-size:19px;line-height:1.6;color:var(--body)">다중 프로젝트, 프로젝트 허브, 3컬럼 CRUD(추가 모달·삭제 확인), 우선순위, <strong style="color:var(--ink)">NOW 집중</strong>, 키보드, 게스트+로그인.</p>
+      </div>
+      <div style="position:relative;padding:0 28px">
+        <div style="display:flex;align-items:center;gap:12px"><span style="width:16px;height:16px;border-radius:50%;background:var(--indigo-400)"></span><div style="flex:1;height:3px;background:var(--line)"></div></div>
+        <div style="margin-top:24px;display:inline-block;padding:5px 14px;border-radius:var(--radius-pill);background:var(--indigo-50);color:var(--indigo-600);font-size:16px;font-weight:var(--fw-bold)">v2.1</div>
+        <p style="margin:18px 0 0;font-size:19px;line-height:1.6;color:var(--body)">마감일 알림, 다크 모드, 프로젝트 아카이브.</p>
+      </div>
+      <div style="position:relative;padding:0 28px">
+        <div style="display:flex;align-items:center;gap:12px"><span style="width:16px;height:16px;border-radius:50%;background:var(--indigo-200)"></span><div style="flex:1;height:3px;background:var(--line)"></div></div>
+        <div style="margin-top:24px;display:inline-block;padding:5px 14px;border-radius:var(--radius-pill);background:var(--indigo-50);color:var(--indigo-600);font-size:16px;font-weight:var(--fw-bold)">v2.2</div>
+        <p style="margin:18px 0 0;font-size:19px;line-height:1.6;color:var(--body)">반복 태스크, 주간 회고 통계, 데이터 내보내기 강화.</p>
+      </div>
+      <div style="position:relative;padding:0 0 0 28px">
+        <div style="display:flex;align-items:center;gap:12px"><span style="width:16px;height:16px;border-radius:50%;background:var(--border-strong)"></span></div>
+        <div style="margin-top:24px;display:inline-block;padding:5px 14px;border-radius:var(--radius-pill);background:var(--soft);color:var(--muted);font-size:16px;font-weight:var(--fw-bold)">Later</div>
+        <p style="margin:18px 0 0;font-size:19px;line-height:1.6;color:var(--body)">팀 협업, 외부 연동, 모바일 네이티브 앱.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 클로징 (다크) ============================ -->
+<section data-label="클로징" data-speaker-notes="마무리. 한 줄 정의로 닫는다. 가입 없이 바로 보드를 열고 지금 집중할 하나를 정해보세요.">
+  <div style="width:100%;height:100%;background:radial-gradient(130% 130% at 50% 116%, var(--indigo-600), var(--indigo-700) 50%, #16142f);font-family:var(--font-sans);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 120px">
+    <span style="display:inline-flex;align-items:flex-end;gap:13px;margin-bottom:42px">
+      <svg width="32" height="40" viewBox="0 0 42 52" fill="none" style="display:block">
+        <rect x="0" y="30" width="11" height="22" rx="3" fill="#a5b4fc"></rect>
+        <rect x="15.5" y="22" width="11" height="30" rx="3" fill="#c7d2fe"></rect>
+        <rect x="31" y="10" width="11" height="42" rx="3" fill="#fff"></rect>
+      </svg>
+      <span style="font:var(--fw-extrabold) 28px/1 var(--font-sans);letter-spacing:-0.02em;color:#fff">Flowdeck<span style="color:#a5b4fc">.</span></span>
+    </span>
+    <h2 style="margin:0;font-weight:var(--fw-extrabold);font-size:92px;line-height:1.04;letter-spacing:-0.04em;color:#fff">오늘, 한 가지부터.</h2>
+    <p style="margin:30px 0 0;max-width:24em;font-size:26px;line-height:1.6;color:#c7d2fe">가입 없이 바로 보드를 열고, 지금 집중할 <span style="color:var(--focus);font-weight:var(--fw-semibold)">◉ NOW</span> 하나를 정해보세요.</p>
+    <div style="margin-top:46px;display:inline-flex;align-items:center;gap:11px;padding:18px 36px;border-radius:var(--radius-pill);background:#fff;color:var(--indigo-700);font-size:22px;font-weight:var(--fw-bold)">지금 시작하기 →</div>
+  </div>
+</section>
+</deck-stage>
+<script src="deck-stage.js"></script>
+</body>
+</html>

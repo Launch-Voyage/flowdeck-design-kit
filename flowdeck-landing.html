@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowdeck — 지금 가장 중요한 한 가지에 집중하세요</title>
+<meta name="description" content="솔로프리너를 위한 우선순위 중심 칸반. 진행 중인 일 중 단 하나만 NOW로 지정해 몰입을 지킵니다.">
+<link rel="icon" href="flowdeck-design-system/assets/logo/flowdeck-symbol.svg">
+<!-- Flowdeck Design System: tokens + compiled component bundle -->
+<link rel="stylesheet" href="flowdeck-design-system/styles.css">
+<!-- Styles below are copied verbatim from the Claude Design landing (.dc) helmet -->
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font-sans);color:var(--body);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all;overflow-wrap:break-word}
+  a{color:inherit;text-decoration:none}
+  summary{list-style:none;cursor:pointer;outline:none}
+  summary::-webkit-details-marker{display:none}
+  details[open] .fd-faq-mark{transform:rotate(45deg)}
+  .fd-link-u:hover{text-decoration:underline;text-underline-offset:3px}
+  .fd-btn{transition:filter var(--dur-fast) var(--ease-out)!important}
+  .fd-btn--primary{background-color:var(--indigo-500)!important;color:#fff!important}
+  .fd-btn--primary:hover{filter:brightness(0.92)}
+  .fd-btn--secondary{background-color:var(--surface-card)!important}
+</style>
+</head>
+<body>
+
+<div data-theme="light" style="background:var(--bg);min-height:100vh;overflow-x:hidden">
+
+  <!-- ===================== S0 · NAV ===================== -->
+  <header style="position:sticky;top:0;z-index:50;height:60px;display:flex;align-items:center;background:color-mix(in srgb, var(--bg) 86%, transparent);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)">
+    <nav style="width:100%;max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <a href="#top" style="display:inline-flex;align-items:flex-end;gap:9px">
+        <svg width="22" height="27" viewBox="0 0 42 52" fill="none" aria-label="Flowdeck" style="display:block">
+          <rect x="0" y="30" width="11" height="22" rx="3" fill="var(--indigo-200)"></rect>
+          <rect x="15.5" y="22" width="11" height="30" rx="3" fill="var(--indigo-400)"></rect>
+          <rect x="31" y="10" width="11" height="42" rx="3" fill="var(--indigo-500)"></rect>
+        </svg>
+        <span style="font:var(--fw-extrabold) 20px/1 var(--font-sans);letter-spacing:-0.02em;color:var(--ink)">Flowdeck<span style="color:var(--indigo-500)">.</span></span>
+      </a>
+      <span data-fd-btn="md" style="display:inline-flex">앱 열기</span>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== S1 · HERO ===================== -->
+    <section style="background:radial-gradient(120% 120% at 82% -10%, var(--indigo-50), var(--bg) 62%);padding:clamp(48px,7vw,96px) 24px clamp(40px,6vw,80px)">
+      <div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(32px,5vw,64px)">
+
+        <div style="flex:1 1 380px;min-width:300px">
+          <div style="display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid var(--line);background:var(--surface-card);border-radius:var(--radius-pill);font-size:13px;font-weight:var(--fw-semibold);color:var(--muted);white-space:nowrap">
+            <span style="color:var(--focus)">◉</span> 솔로프리너를 위한 우선순위 칸반
+          </div>
+          <h1 style="margin:20px 0 0;font-family:var(--font-sans);font-weight:var(--fw-extrabold);font-size:clamp(34px,5.2vw,54px);line-height:1.08;letter-spacing:-0.035em;color:var(--ink)">지금 가장 중요한<br><span style="color:var(--focus)">한 가지</span>에 집중하세요.</h1>
+          <p style="margin:20px 0 0;max-width:30em;font-size:clamp(16px,1.6vw,18px);line-height:1.65;color:var(--body)">진행 중인 일 중 단 하나만 <span style="color:var(--focus);font-weight:var(--fw-semibold);white-space:nowrap">◉ NOW</span>로. 할 일을 늘어놓는 칸반이 아니라, 무엇부터 할지 정해 주는 칸반이에요.</p>
+          <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+            <span data-fd-btn="lg" style="display:inline-flex">지금 시작하기</span>
+            <a href="https://flowdeck-alpha.vercel.app/flowdeck-app/index.html?from=landing" class="fd-link-u" style="font-size:14px;font-weight:var(--fw-medium);color:var(--muted)">로그인 없이 둘러볼 수 있어요 →</a>
+          </div>
+        </div>
+
+        <!-- board preview -->
+        <div style="flex:1 1 440px;min-width:300px">
+          <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);overflow:hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line)">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0">
+                <span style="width:10px;height:10px;border-radius:50%;background:var(--indigo-500);flex:none"></span>
+                <span style="font-size:14px;font-weight:var(--fw-bold);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">사이드 SaaS</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;flex:none">
+                <span style="font-size:12.5px;font-weight:var(--fw-semibold);color:var(--focus);white-space:nowrap">◉ 지금 집중 1개</span>
+                <span style="font-size:12.5px;color:var(--muted);white-space:nowrap">오늘 완료 1개</span>
+              </div>
+            </div>
+            <div style="padding:14px;background:var(--soft);overflow-x:auto">
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(186px,1fr));gap:12px;min-width:560px">
+
+                <!-- To do -->
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div style="display:flex;align-items:center;gap:7px;padding-bottom:2px"><span style="font-size:12px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)">To do</span><span style="font-size:11px;font-weight:var(--fw-bold);color:var(--border-strong)">2</span></div>
+
+                  <div style="position:relative;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:13px 14px">
+                    <div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--ink)">랜딩 페이지 카피 다듬기</div></div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-top:10px">
+                      <span data-fd-pl="p2" style="display:inline-flex"></span>
+                      <span style="font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap">마감: 7/02 (목)</span>
+                    </div>
+                  </div>
+
+                  <div style="position:relative;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:13px 14px">
+                    <div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--ink)">가격 페이지 A/B 안 정리</div><span title="메모 있음" style="color:var(--muted);display:inline-flex;flex:none;margin-top:1px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M5 3h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M9 13h6"></path><path d="M9 17h4"></path></svg></span></div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-top:10px">
+                      <span data-fd-pl="p3" style="display:inline-flex"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Doing -->
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div style="display:flex;align-items:center;gap:7px;padding-bottom:2px"><span style="font-size:12px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)">Doing</span><span style="font-size:11px;font-weight:var(--fw-bold);color:var(--border-strong)">2</span></div>
+
+                  <div style="position:relative;background:var(--surface-card);border:2px solid var(--focus);border-radius:var(--radius-sm);box-shadow:var(--shadow-now);padding:12px 13px">
+                    <div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--ink)">투자자 미팅 자료 마감</div><span title="메모 있음" style="color:var(--muted);display:inline-flex;flex:none;margin-top:1px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M5 3h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M9 13h6"></path><path d="M9 17h4"></path></svg></span></div>
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px">
+                      <span data-fd-pl="p1" style="display:inline-flex"></span>
+                      <span style="font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap">마감: 6/30 (화)</span>
+                      <button onclick="location.href='https://flowdeck-alpha.vercel.app/flowdeck-app/index.html?from=landing'" style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;font-family:var(--font-sans);font-size:11px;font-weight:600;line-height:1;border-radius:var(--radius-pill);cursor:pointer;white-space:nowrap;letter-spacing:0.04em;color:#fff;background:var(--focus);border:1px solid var(--focus)">◉ NOW</button>
+                    </div>
+                  </div>
+
+                  <div style="position:relative;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:13px 14px">
+                    <div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--ink)">고객 온보딩 이메일 시퀀스</div></div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-top:10px">
+                      <span data-fd-pl="p2" style="display:inline-flex"></span>
+                      <button onclick="location.href='https://flowdeck-alpha.vercel.app/flowdeck-app/index.html?from=landing'" style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;font-family:var(--font-sans);font-size:11px;font-weight:600;line-height:1;border-radius:var(--radius-pill);cursor:pointer;white-space:nowrap;letter-spacing:0.04em;color:var(--focus);background:var(--focus-tint);border:1px solid var(--focus-line)">◉ NOW</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Done -->
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div style="display:flex;align-items:center;gap:7px;padding-bottom:2px"><span style="font-size:12px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)">Done</span><span style="font-size:11px;font-weight:var(--fw-bold);color:var(--border-strong)">1</span></div>
+
+                  <div style="position:relative;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:13px 14px">
+                    <div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--ink)">결제 연동 테스트</div></div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-top:10px">
+                      <span data-fd-pl="done" style="display:inline-flex"></span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== S2 · WHY ===================== -->
+    <section style="padding:clamp(56px,8vw,104px) 24px">
+      <div style="max-width:1120px;margin:0 auto">
+        <p style="margin:0;max-width:20em;font-family:var(--font-sans);font-weight:var(--fw-bold);font-size:clamp(24px,3.2vw,34px);line-height:1.35;letter-spacing:-0.02em;color:var(--ink)">할 일이 많은 게 문제가 아니라, <span style="color:var(--indigo-500)">무엇부터 할지</span> 모르는 게 문제예요.</p>
+        <div style="margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px">
+
+          <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:28px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:var(--radius-sm);background:var(--soft);font-size:14px;font-weight:var(--fw-extrabold);color:var(--muted);font-variant-numeric:tabular-nums">01</span>
+            <h3 style="margin:18px 0 8px;font:var(--text-h3);color:var(--ink)">우선순위가 먼저다</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:var(--body)">모든 화면이 “지금 무엇이 가장 중요한가”에 답합니다.</p>
+          </div>
+
+          <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:28px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:var(--radius-sm);background:var(--soft);font-size:14px;font-weight:var(--fw-extrabold);color:var(--muted);font-variant-numeric:tabular-nums">02</span>
+            <h3 style="margin:18px 0 8px;font:var(--text-h3);color:var(--ink)">집중을 디자인한다</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:var(--body)">보드당 단 하나의 NOW. 나머지는 조용히 물러납니다.</p>
+          </div>
+
+          <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:28px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:var(--radius-sm);background:var(--soft);font-size:14px;font-weight:var(--fw-extrabold);color:var(--muted);font-variant-numeric:tabular-nums">03</span>
+            <h3 style="margin:18px 0 8px;font:var(--text-h3);color:var(--ink)">흐름을 끊지 않는다</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:var(--body)">최소 클릭, 빠른 반응, 키보드와 드래그로 매끄럽게.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== S3 · FEATURES ===================== -->
+    <section style="padding:clamp(56px,8vw,104px) 24px;background:var(--soft)">
+      <div style="max-width:1120px;margin:0 auto">
+        <div style="font-size:13px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-500)">핵심 기능</div>
+        <h2 style="margin:12px 0 0;font:var(--text-h1);font-size:clamp(26px,3.4vw,36px);letter-spacing:-0.025em;color:var(--ink)">집중을 지키는 데 필요한 것만</h2>
+        <div style="margin-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px">
+
+          <div onclick="location.href='https://flowdeck-alpha.vercel.app/flowdeck-app/index.html?from=landing'" style="cursor:pointer;background:var(--surface-card);border:1px solid var(--focus-line);border-radius:var(--radius-xl);box-shadow:var(--shadow-now);padding:26px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--radius-md);background:var(--focus-soft);color:var(--focus);font-size:20px">◉</span>
+            <h3 style="margin:18px 0 8px;font:var(--text-h3);color:var(--ink)">NOW 집중</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:var(--body)">진행 중 태스크 중 <em style="font-style:normal;color:var(--focus);font-weight:var(--fw-semibold)">단 하나</em>만 Focus 컬러로 강조해, 멀티태스킹의 유혹을 줄여요.</p>
+          </div>
+
+          <div onclick="location.href='https://flowdeck-alpha.vercel.app/flowdeck-app/index.html?from=landing'" style="cursor:pointer;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:26px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600)">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5h10"/><path d="M11 9h7"/><path d="M11 13h4"/><path d="M3 17l3 3 3-3"/><path d="M6 18V4"/></svg>
+            </span>
+            <h3 style="margin:18px 0 8px;font:var(--text-h3);color:var(--ink)">우선순위 자동 정렬</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:var(--body)">P1~P3만 정하면 가장 중요한 일이 늘 위로 올라옵니다.</p>
+          </div>
+
+          <div onclick="location.href='https://flowdeck-alpha.vercel.app/flowdeck-app/index.html?from=landing'" style="cursor:pointer;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:26px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600)">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/></svg>
+            </span>
+            <h3 style="margin:18px 0 8px;font:var(--text-h3);color:var(--ink)">프로젝트별 보드</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:var(--body)">클라이언트와 사이드 프로젝트를 따로. 보드마다 NOW는 하나입니다.</p>
+          </div>
+
+          <div onclick="location.href='https://flowdeck-alpha.vercel.app/flowdeck-app/index.html?from=landing'" style="cursor:pointer;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:26px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600)">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg>
+            </span>
+            <h3 style="margin:18px 0 8px;font:var(--text-h3);color:var(--ink)">드래그 앤 드롭</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:var(--body)">카드를 끌어 옮기고 정렬해요. Done으로 옮기면 가벼운 완료 신호가 떠요.</p>
+          </div>
+
+          <div onclick="location.href='https://flowdeck-alpha.vercel.app/flowdeck-app/index.html?from=landing'" style="cursor:pointer;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:26px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600)">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+            </span>
+            <h3 style="margin:18px 0 8px;font:var(--text-h3);color:var(--ink)">빠른 추가 · 키보드</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:var(--body)"><kbd style="font-family:var(--font-mono);font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px">N</kbd> 으로 추가, 군더더기 없는 모달로 한 번에.</p>
+          </div>
+
+          <div onclick="location.href='https://flowdeck-alpha.vercel.app/flowdeck-app/index.html?from=landing'" style="cursor:pointer;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:26px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600)">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+            <h3 style="margin:18px 0 8px;font:var(--text-h3);color:var(--ink)">다크 모드 · 로컬 저장</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:var(--body)">눈이 편한 다크 테마. 가입 없이도 브라우저에 저장돼 바로 씁니다.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== S4 · HOW ===================== -->
+    <section style="padding:clamp(56px,8vw,104px) 24px">
+      <div style="max-width:1120px;margin:0 auto">
+        <div style="font-size:13px;font-weight:var(--fw-bold);letter-spacing:0.14em;text-transform:uppercase;color:var(--indigo-500)">작동 방식</div>
+        <h2 style="margin:12px 0 0;font:var(--text-h1);font-size:clamp(26px,3.4vw,36px);letter-spacing:-0.025em;color:var(--ink)">세 걸음이면 충분해요</h2>
+        <div style="margin-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px">
+
+          <div style="padding-top:20px;border-top:2px solid var(--ink)">
+            <div style="font-family:var(--font-sans);font-weight:var(--fw-extrabold);font-size:34px;letter-spacing:-0.03em;color:var(--ink);font-variant-numeric:tabular-nums">1</div>
+            <h3 style="margin:14px 0 8px;font:var(--text-h3);color:var(--ink)">프로젝트 만들기</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:var(--body)">클라이언트별·주제별로 보드를 나눠 시작해요.</p>
+          </div>
+
+          <div style="padding-top:20px;border-top:2px solid var(--ink)">
+            <div style="font-family:var(--font-sans);font-weight:var(--fw-extrabold);font-size:34px;letter-spacing:-0.03em;color:var(--ink);font-variant-numeric:tabular-nums">2</div>
+            <h3 style="margin:14px 0 8px;font:var(--text-h3);color:var(--ink)">우선순위 정하기</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:var(--body)">P1~P3만 매기면 중요한 일이 알아서 위로 정렬돼요.</p>
+          </div>
+
+          <div style="padding-top:20px;border-top:2px solid var(--focus)">
+            <div style="font-family:var(--font-sans);font-weight:var(--fw-extrabold);font-size:34px;letter-spacing:-0.03em;color:var(--focus);font-variant-numeric:tabular-nums">3</div>
+            <h3 style="margin:14px 0 8px;font:var(--text-h3);color:var(--ink)">NOW 하나 지정하고 집중</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:var(--body)">Doing에서 ◉ 하나만 정하면, 나머지는 물러나고 그 일에 몰입해요.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== S5 · FAQ ===================== -->
+    <section style="padding:clamp(56px,8vw,104px) 24px;background:var(--soft)">
+      <div style="max-width:760px;margin:0 auto">
+        <h2 style="margin:0 0 clamp(28px,3.5vw,40px);font:var(--text-h1);font-size:clamp(26px,3.4vw,36px);letter-spacing:-0.025em;color:var(--ink)">자주 묻는 질문</h2>
+        <div style="display:flex;flex-direction:column;gap:10px">
+
+          <details style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:4px 20px">
+            <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;font-size:16px;font-weight:var(--fw-semibold);color:var(--ink)">가입해야 쓸 수 있나요?<span class="fd-faq-mark" style="flex:none;font-size:20px;color:var(--muted);transition:transform var(--dur-base) var(--ease-out)">+</span></summary>
+            <p style="margin:0;padding:0 0 18px;font-size:15px;line-height:1.65;color:var(--body)">아니요. “지금 시작하기”로 로그인 없이 바로 써볼 수 있어요. 만든 내용은 브라우저에 저장됩니다.</p>
+          </details>
+
+          <details style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:4px 20px">
+            <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;font-size:16px;font-weight:var(--fw-semibold);color:var(--ink)">NOW가 뭔가요?<span class="fd-faq-mark" style="flex:none;font-size:20px;color:var(--muted);transition:transform var(--dur-base) var(--ease-out)">+</span></summary>
+            <p style="margin:0;padding:0 0 18px;font-size:15px;line-height:1.65;color:var(--body)">진행 중인 일 중 지금 집중할 단 하나예요. 보드당 하나만 지정돼, 그 카드만 Focus 컬러로 도드라집니다.</p>
+          </details>
+
+          <details style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:4px 20px">
+            <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;font-size:16px;font-weight:var(--fw-semibold);color:var(--ink)">데이터는 어디 저장되나요?<span class="fd-faq-mark" style="flex:none;font-size:20px;color:var(--muted);transition:transform var(--dur-base) var(--ease-out)">+</span></summary>
+            <p style="margin:0;padding:0 0 18px;font-size:15px;line-height:1.65;color:var(--body)">지금은 사용하는 브라우저에 로컬로 저장돼요. 계정 동기화는 추후 제공할 예정입니다.</p>
+          </details>
+
+          <details style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:4px 20px">
+            <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;font-size:16px;font-weight:var(--fw-semibold);color:var(--ink)">여러 프로젝트를 관리할 수 있나요?<span class="fd-faq-mark" style="flex:none;font-size:20px;color:var(--muted);transition:transform var(--dur-base) var(--ease-out)">+</span></summary>
+            <p style="margin:0;padding:0 0 18px;font-size:15px;line-height:1.65;color:var(--body)">네. 프로젝트마다 독립된 보드를 갖고, 각 보드에 NOW는 하나씩 둡니다.</p>
+          </details>
+
+          <details style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:4px 20px">
+            <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;font-size:16px;font-weight:var(--fw-semibold);color:var(--ink)">모바일에서도 되나요?<span class="fd-faq-mark" style="flex:none;font-size:20px;color:var(--muted);transition:transform var(--dur-base) var(--ease-out)">+</span></summary>
+            <p style="margin:0;padding:0 0 18px;font-size:15px;line-height:1.65;color:var(--body)">반응형으로 동작해요. 보드 컬럼은 가로로 넘겨 봅니다.</p>
+          </details>
+
+          <details style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:4px 20px">
+            <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;font-size:16px;font-weight:var(--fw-semibold);color:var(--ink)">기존 칸반과 뭐가 다른가요?<span class="fd-faq-mark" style="flex:none;font-size:20px;color:var(--muted);transition:transform var(--dur-base) var(--ease-out)">+</span></summary>
+            <p style="margin:0;padding:0 0 18px;font-size:15px;line-height:1.65;color:var(--body)">일을 늘어놓는 데가 아니라, 무엇부터·무엇 하나에 집중할지 정해 주는 데 초점이 있어요.</p>
+          </details>
+
+          <details style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:4px 20px">
+            <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;font-size:16px;font-weight:var(--fw-semibold);color:var(--ink)">요금은요?<span class="fd-faq-mark" style="flex:none;font-size:20px;color:var(--muted);transition:transform var(--dur-base) var(--ease-out)">+</span></summary>
+            <p style="margin:0;padding:0 0 18px;font-size:15px;line-height:1.65;color:var(--body)">현재는 무료로 체험할 수 있어요. 요금 정책이 확정되면 안내해 드릴게요.</p>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== S6 · FINAL CTA ===================== -->
+    <section style="padding:clamp(64px,9vw,120px) 24px;background:radial-gradient(120% 140% at 50% 120%, var(--indigo-50), var(--bg) 58%);text-align:center">
+      <div style="max-width:680px;margin:0 auto">
+        <h2 style="margin:0;font-family:var(--font-sans);font-weight:var(--fw-extrabold);font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-0.03em;color:var(--ink)">오늘, 한 가지부터.</h2>
+        <p style="margin:18px auto 0;max-width:26em;font-size:clamp(15px,1.5vw,17px);line-height:1.65;color:var(--body)">가입 없이 바로 보드를 열고, 지금 집중할 하나를 정해보세요.</p>
+        <div style="margin-top:32px;display:flex;justify-content:center">
+          <span data-fd-btn="lg" style="display:inline-flex">지금 시작하기</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer style="border-top:1px solid var(--line);padding:40px 24px">
+    <div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <span style="display:inline-flex;align-items:flex-end;gap:8px">
+          <svg width="18" height="22" viewBox="0 0 42 52" fill="none" aria-label="Flowdeck" style="display:block">
+            <rect x="0" y="30" width="11" height="22" rx="3" fill="var(--indigo-200)"></rect>
+            <rect x="15.5" y="22" width="11" height="30" rx="3" fill="var(--indigo-400)"></rect>
+            <rect x="31" y="10" width="11" height="42" rx="3" fill="var(--indigo-500)"></rect>
+          </svg>
+          <span style="font:var(--fw-extrabold) 17px/1 var(--font-sans);letter-spacing:-0.02em;color:var(--ink)">Flowdeck<span style="color:var(--indigo-500)">.</span></span>
+        </span>
+        <span style="font-size:13.5px;color:var(--muted)">지금 가장 중요한 한 가지에 집중하세요.</span>
+      </div>
+      <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">© 2026 Flowdeck</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- React + Flowdeck DS bundle: mount real DS components (Button, PriorityLabel) -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="flowdeck-design-system/_ds_bundle.js"></script>
+<script>
+(function mount(){
+  var DS = window.FlowdeckDesignSystem_42881e;
+  if (!window.React || !window.ReactDOM || !DS) { return setTimeout(mount, 40); }
+  var h = React.createElement;
+  var goApp = function () { window.location.href = "https://flowdeck-alpha.vercel.app/flowdeck-app/index.html?from=landing"; };
+  document.querySelectorAll("[data-fd-btn]").forEach(function (el) {
+    var size = el.getAttribute("data-fd-btn") || "md";
+    var label = el.textContent;
+    el.textContent = "";
+    ReactDOM.createRoot(el).render(h(DS.Button, { size: size, onClick: goApp }, label));
+  });
+  document.querySelectorAll("[data-fd-pl]").forEach(function (el) {
+    var level = el.getAttribute("data-fd-pl");
+    ReactDOM.createRoot(el).render(h(DS.PriorityLabel, { level: level }));
+  });
+})();
+</script>
+</body>
+</html>

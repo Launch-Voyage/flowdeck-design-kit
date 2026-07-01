@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowdeck — 출시 캐러셀</title>
+<link rel="icon" href="flowdeck-design-system/assets/logo/flowdeck-symbol.svg">
+<link rel="stylesheet" href="flowdeck-design-system/tokens/fonts.css">
+<link rel="stylesheet" href="flowdeck-design-system/tokens/colors.css">
+<link rel="stylesheet" href="flowdeck-design-system/tokens/typography.css">
+<link rel="stylesheet" href="flowdeck-design-system/tokens/layout.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-sans);background:#15171c;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+  .cz::-webkit-scrollbar{height:12px}
+  .cz::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px;border:3px solid transparent;background-clip:content-box}
+</style>
+</head>
+<body>
+
+<div style="height:100vh;display:flex;flex-direction:column;background:#15171c">
+
+  <div style="flex:none;display:flex;align-items:baseline;gap:16px;padding:18px 36px;border-bottom:1px solid rgba(255,255,255,.08)">
+    <span style="font-size:18px;font-weight:var(--fw-bold);letter-spacing:-0.01em;color:#fff">Flowdeck 출시 캐러셀</span>
+    <span style="font-size:13.5px;color:#8a909b">1080 × 1080 · 7장 · 가로로 스와이프 →</span>
+  </div>
+
+  <div class="cz" style="flex:1;min-height:0;display:flex;align-items:center;gap:52px;padding:52px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory">
+
+    <!-- =================== 01 · COVER (dark) =================== -->
+    <section data-screen-label="01 표지" style="flex:none;width:1080px;height:1080px;scroll-snap-align:center;border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5);position:relative;background:radial-gradient(130% 120% at 80% 8%, var(--indigo-600), var(--indigo-700) 54%, #16142f);font-family:var(--font-sans)">
+      <div style="position:absolute;inset:96px;display:flex;flex-direction:column">
+        <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:11px;padding:11px 22px;border:1px solid rgba(255,255,255,0.24);border-radius:var(--radius-pill);font-size:24px;font-weight:var(--fw-bold);letter-spacing:0.12em;color:var(--focus)"><span>◉</span> NOW LIVE</div>
+        <h1 style="margin:auto 0 0;font-weight:var(--fw-extrabold);font-size:108px;line-height:1.08;letter-spacing:-0.04em;color:#fff">지금 가장 중요한<br><span style="color:var(--focus)">한 가지</span>에 집중하는<br>칸반, 출시했어요.</h1>
+        <div style="margin-top:40px;display:flex;align-items:flex-end;justify-content:space-between">
+          <span style="display:inline-flex;align-items:flex-end;gap:14px">
+            <svg width="40" height="50" viewBox="0 0 42 52" fill="none"><rect x="0" y="30" width="11" height="22" rx="3" fill="#a5b4fc"></rect><rect x="15.5" y="22" width="11" height="30" rx="3" fill="#c7d2fe"></rect><rect x="31" y="10" width="11" height="42" rx="3" fill="#fff"></rect></svg>
+            <span style="font:var(--fw-extrabold) 34px/1 var(--font-sans);letter-spacing:-0.02em;color:#fff">Flowdeck<span style="color:#a5b4fc">.</span></span>
+          </span>
+          <span style="display:flex;align-items:center;gap:22px"><span style="font-size:22px;font-weight:var(--fw-semibold);letter-spacing:0.06em;color:#8b93d6">01 / 07</span><span style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:30px">→</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== 02 · PROBLEM (white) =================== -->
+    <section data-screen-label="02 공감" style="flex:none;width:1080px;height:1080px;scroll-snap-align:center;border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5);position:relative;background:var(--bg);font-family:var(--font-sans)">
+      <!-- overload pile -->
+      <div style="position:absolute;right:60px;bottom:150px;width:520px;height:430px">
+        <div style="position:absolute;right:30px;top:40px;width:380px;height:104px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);transform:rotate(-6deg);opacity:0.5"></div>
+        <div style="position:absolute;right:80px;top:120px;width:380px;height:104px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);transform:rotate(4deg);opacity:0.62"></div>
+        <div style="position:absolute;right:40px;top:210px;width:380px;height:104px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-md);transform:rotate(-2.5deg);opacity:0.8;padding:22px 24px">
+          <div style="width:62%;height:14px;border-radius:7px;background:#dfe2e8"></div><div style="width:40%;height:12px;border-radius:6px;background:#eaecf0;margin-top:14px"></div>
+        </div>
+        <div style="position:absolute;right:64px;top:300px;width:380px;height:104px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-md);transform:rotate(3deg);padding:22px 24px">
+          <div style="width:70%;height:14px;border-radius:7px;background:#dfe2e8"></div><div style="width:46%;height:12px;border-radius:6px;background:#eaecf0;margin-top:14px"></div>
+        </div>
+      </div>
+      <div style="position:absolute;inset:96px;display:flex;flex-direction:column">
+        <h2 style="margin:0;font-weight:var(--fw-extrabold);font-size:96px;line-height:1.1;letter-spacing:-0.035em;color:var(--ink);max-width:11em">할 일은 많은데,<br><span style="color:var(--indigo-500)">뭐부터 하지?</span></h2>
+        <p style="margin:36px 0 0;font-size:34px;line-height:1.55;color:var(--body);max-width:18em">혼자 일하면 우선순위를 정해줄<br>사람도 없죠.</p>
+        <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between">
+          <span style="display:inline-flex;align-items:flex-end;gap:13px">
+            <svg width="34" height="42" viewBox="0 0 42 52" fill="none"><rect x="0" y="30" width="11" height="22" rx="3" fill="var(--indigo-200)"></rect><rect x="15.5" y="22" width="11" height="30" rx="3" fill="var(--indigo-400)"></rect><rect x="31" y="10" width="11" height="42" rx="3" fill="var(--indigo-500)"></rect></svg>
+            <span style="font:var(--fw-extrabold) 28px/1 var(--font-sans);letter-spacing:-0.02em;color:var(--ink)">Flowdeck<span style="color:var(--indigo-500)">.</span></span>
+          </span>
+          <span style="font-size:22px;font-weight:var(--fw-semibold);letter-spacing:0.06em;color:var(--border-strong)">02 / 07</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== 03 · MEET (white) =================== -->
+    <section data-screen-label="03 소개" style="flex:none;width:1080px;height:1080px;scroll-snap-align:center;border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5);position:relative;background:var(--bg);font-family:var(--font-sans)">
+      <div style="position:absolute;inset:96px;display:flex;flex-direction:column">
+        <span style="display:inline-flex;align-self:flex-start;align-items:flex-end;gap:15px">
+          <svg width="44" height="54" viewBox="0 0 42 52" fill="none"><rect x="0" y="30" width="11" height="22" rx="3" fill="var(--indigo-200)"></rect><rect x="15.5" y="22" width="11" height="30" rx="3" fill="var(--indigo-400)"></rect><rect x="31" y="10" width="11" height="42" rx="3" fill="var(--indigo-500)"></rect></svg>
+          <span style="font:var(--fw-extrabold) 40px/1 var(--font-sans);letter-spacing:-0.02em;color:var(--ink)">Flowdeck<span style="color:var(--indigo-500)">.</span></span>
+        </span>
+        <h2 style="margin:auto 0 0;font-weight:var(--fw-extrabold);font-size:92px;line-height:1.12;letter-spacing:-0.035em;color:var(--ink)">할 일을 <span style="color:var(--muted)">늘어놓는</span><br>칸반이 아니라,<br><span style="color:var(--indigo-500)">정해 주는</span> 칸반.</h2>
+        <p style="margin:38px 0 0;font-size:33px;line-height:1.6;color:var(--body);max-width:24em">무엇부터, 무엇 하나에 집중할지 — Flowdeck가 정리해 드려요.</p>
+        <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between">
+          <span style="font-size:22px;font-weight:var(--fw-semibold);letter-spacing:0.04em;color:var(--muted)">솔로프리너를 위한 우선순위 칸반</span>
+          <span style="display:flex;align-items:center;gap:22px"><span style="font-size:22px;font-weight:var(--fw-semibold);letter-spacing:0.06em;color:var(--border-strong)">03 / 07</span><span style="font-size:30px;color:var(--border-strong)">→</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== 04 · SIGNATURE NOW (soft) =================== -->
+    <section data-screen-label="04 NOW" style="flex:none;width:1080px;height:1080px;scroll-snap-align:center;border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5);position:relative;background:var(--soft);font-family:var(--font-sans)">
+      <div style="position:absolute;inset:96px;display:flex;flex-direction:column">
+        <h2 style="margin:0;font-weight:var(--fw-extrabold);font-size:88px;line-height:1.04;letter-spacing:-0.035em;color:var(--ink)">단 하나의 <span style="color:var(--focus)">NOW</span></h2>
+        <p style="margin:24px 0 0;font-size:31px;line-height:1.5;color:var(--body)">진행 중인 일 중, 토글로 하나만 정해요.</p>
+
+        <div style="margin:48px 0 auto;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+          <!-- To do -->
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-size:19px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)">To do</span><span style="display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 9px;border-radius:var(--radius-pill);background:var(--soft);font-size:16px;font-weight:var(--fw-bold);color:var(--muted)">2</span></div>
+            <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:18px"><div style="font-size:22px;font-weight:600;line-height:1.35;color:var(--ink)">랜딩 카피 다듬기</div><div style="margin-top:14px"><span style="display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:var(--radius-xs);font-size:17px;font-weight:var(--fw-semibold);background:var(--p2-bg);color:var(--p2-fg)"><span style="width:8px;height:8px;border-radius:50%;background:currentColor"></span>2순위</span></div></div>
+            <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:18px"><div style="font-size:22px;font-weight:600;line-height:1.35;color:var(--ink)">가격 페이지 정리</div><div style="margin-top:14px"><span style="display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:var(--radius-xs);font-size:17px;font-weight:var(--fw-semibold);background:var(--p3-bg);color:var(--p3-fg)"><span style="width:8px;height:8px;border-radius:50%;background:currentColor"></span>3순위</span></div></div>
+          </div>
+          <!-- Doing -->
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-size:19px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)">Doing</span><span style="display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 9px;border-radius:var(--radius-pill);background:var(--soft);font-size:16px;font-weight:var(--fw-bold);color:var(--muted)">2</span></div>
+            <div style="background:#fff;border:2px solid var(--focus);border-radius:var(--radius-sm);box-shadow:var(--shadow-now);padding:17px"><div style="font-size:22px;font-weight:600;line-height:1.35;color:var(--ink)">투자자 자료 마감</div><div style="display:flex;align-items:center;gap:10px;margin-top:14px"><span style="display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:var(--radius-xs);font-size:17px;font-weight:var(--fw-semibold);background:var(--p1-bg);color:var(--p1-fg)"><span style="width:8px;height:8px;border-radius:50%;background:currentColor"></span>1순위</span><span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--radius-pill);font-size:16px;font-weight:600;letter-spacing:0.04em;white-space:nowrap;color:#fff;background:var(--focus);border:1px solid var(--focus)">◉ NOW</span></div></div>
+            <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:18px"><div style="font-size:22px;font-weight:600;line-height:1.35;color:var(--ink)">온보딩 이메일</div><div style="display:flex;align-items:center;gap:10px;margin-top:14px"><span style="display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:var(--radius-xs);font-size:17px;font-weight:var(--fw-semibold);background:var(--p2-bg);color:var(--p2-fg)"><span style="width:8px;height:8px;border-radius:50%;background:currentColor"></span>2순위</span><span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--radius-pill);font-size:16px;font-weight:600;letter-spacing:0.04em;white-space:nowrap;color:var(--focus);background:var(--focus-tint);border:1px solid var(--focus-line)">◉ NOW</span></div></div>
+          </div>
+          <!-- Done -->
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-size:19px;font-weight:var(--fw-bold);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)">Done</span><span style="display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 9px;border-radius:var(--radius-pill);background:var(--soft);font-size:16px;font-weight:var(--fw-bold);color:var(--muted)">1</span></div>
+            <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-xs);padding:18px"><div style="font-size:22px;font-weight:600;line-height:1.35;color:var(--ink)">결제 연동 테스트</div><div style="margin-top:14px"><span style="display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:var(--radius-xs);font-size:17px;font-weight:var(--fw-semibold);background:var(--success-bg);color:var(--success)"><span style="width:8px;height:8px;border-radius:50%;background:currentColor"></span>완료</span></div></div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:flex-end;justify-content:space-between">
+          <span style="font-size:26px;font-weight:var(--fw-semibold);color:var(--body)">보드당 <span style="color:var(--focus)">NOW</span>는 언제나 하나.</span>
+          <span style="display:flex;align-items:center;gap:22px"><span style="font-size:22px;font-weight:var(--fw-semibold);letter-spacing:0.06em;color:var(--border-strong)">04 / 07</span><span style="font-size:30px;color:var(--border-strong)">→</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== 05 · FEATURES (white) =================== -->
+    <section data-screen-label="05 기능" style="flex:none;width:1080px;height:1080px;scroll-snap-align:center;border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5);position:relative;background:var(--bg);font-family:var(--font-sans)">
+      <div style="position:absolute;inset:96px;display:flex;flex-direction:column">
+        <h2 style="margin:0;font-weight:var(--fw-extrabold);font-size:80px;line-height:1.1;letter-spacing:-0.035em;color:var(--ink)">필요한 것만,<br>군더더기 없이.</h2>
+        <div style="margin:56px 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+          <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:38px 36px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></span>
+            <h3 style="margin:24px 0 10px;font-size:32px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">우선순위 자동 정렬</h3>
+            <p style="margin:0;font-size:23px;line-height:1.5;color:var(--body)">P1~P3만 매기면 늘 위로.</p>
+          </div>
+          <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:38px 36px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="18" rx="1.5"></rect><rect x="9.5" y="3" width="5" height="18" rx="1.5"></rect><rect x="16" y="3" width="5" height="18" rx="1.5"></rect></svg></span>
+            <h3 style="margin:24px 0 10px;font-size:32px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">프로젝트별 보드</h3>
+            <p style="margin:0;font-size:23px;line-height:1.5;color:var(--body)">맥락이 섞이지 않게 따로.</p>
+          </div>
+          <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:38px 36px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3"></path><path d="M9 5l3-3 3 3"></path><path d="M15 19l-3 3-3-3"></path><path d="M19 9l3 3-3 3"></path><path d="M2 12h20"></path><path d="M12 2v20"></path></svg></span>
+            <h3 style="margin:24px 0 10px;font-size:32px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">드래그 앤 드롭</h3>
+            <p style="margin:0;font-size:23px;line-height:1.5;color:var(--body)">컬럼 간 이동도 한 번에.</p>
+          </div>
+          <div style="background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:38px 36px">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:var(--radius-md);background:var(--indigo-50);color:var(--indigo-600)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></span>
+            <h3 style="margin:24px 0 10px;font-size:32px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">다크 모드 · 로컬 저장</h3>
+            <p style="margin:0;font-size:23px;line-height:1.5;color:var(--body)">가입 없이 바로 써요.</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between">
+          <span style="display:inline-flex;align-items:flex-end;gap:13px">
+            <svg width="34" height="42" viewBox="0 0 42 52" fill="none"><rect x="0" y="30" width="11" height="22" rx="3" fill="var(--indigo-200)"></rect><rect x="15.5" y="22" width="11" height="30" rx="3" fill="var(--indigo-400)"></rect><rect x="31" y="10" width="11" height="42" rx="3" fill="var(--indigo-500)"></rect></svg>
+            <span style="font:var(--fw-extrabold) 28px/1 var(--font-sans);letter-spacing:-0.02em;color:var(--ink)">Flowdeck<span style="color:var(--indigo-500)">.</span></span>
+          </span>
+          <span style="display:flex;align-items:center;gap:22px"><span style="font-size:22px;font-weight:var(--fw-semibold);letter-spacing:0.06em;color:var(--border-strong)">05 / 07</span><span style="font-size:30px;color:var(--border-strong)">→</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== 06 · HOW (soft) =================== -->
+    <section data-screen-label="06 사용법" style="flex:none;width:1080px;height:1080px;scroll-snap-align:center;border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5);position:relative;background:var(--soft);font-family:var(--font-sans)">
+      <div style="position:absolute;inset:96px;display:flex;flex-direction:column">
+        <h2 style="margin:0;font-weight:var(--fw-extrabold);font-size:88px;line-height:1.06;letter-spacing:-0.035em;color:var(--ink)">세 걸음이면<br>충분해요.</h2>
+        <div style="margin:auto 0;display:flex;flex-direction:column;gap:30px">
+          <div style="display:flex;align-items:center;gap:36px;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:34px 40px">
+            <span style="flex:none;font-weight:var(--fw-extrabold);font-size:80px;line-height:1;letter-spacing:-0.03em;color:var(--ink);width:90px">1</span>
+            <div><h3 style="margin:0 0 6px;font-size:34px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">프로젝트 만들기</h3><p style="margin:0;font-size:24px;line-height:1.5;color:var(--body)">클라이언트·주제별로 보드를 나눠요.</p></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:36px;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:34px 40px">
+            <span style="flex:none;font-weight:var(--fw-extrabold);font-size:80px;line-height:1;letter-spacing:-0.03em;color:var(--ink);width:90px">2</span>
+            <div><h3 style="margin:0 0 6px;font-size:34px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)">우선순위 정하기</h3><p style="margin:0;font-size:24px;line-height:1.5;color:var(--body)">P1~P3만 매기면 알아서 정렬돼요.</p></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:36px;background:var(--surface-card);border:2px solid var(--focus-line);border-radius:var(--radius-xl);box-shadow:var(--shadow-now);padding:34px 40px">
+            <span style="flex:none;font-weight:var(--fw-extrabold);font-size:80px;line-height:1;letter-spacing:-0.03em;color:var(--focus);width:90px">3</span>
+            <div><h3 style="margin:0 0 6px;font-size:34px;font-weight:var(--fw-bold);letter-spacing:-0.02em;color:var(--ink)"><span style="color:var(--focus)">NOW</span> 지정하고 집중</h3><p style="margin:0;font-size:24px;line-height:1.5;color:var(--body)">◉ 하나만 정하면, 그 일에 몰입.</p></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between">
+          <span style="display:inline-flex;align-items:flex-end;gap:13px">
+            <svg width="34" height="42" viewBox="0 0 42 52" fill="none"><rect x="0" y="30" width="11" height="22" rx="3" fill="var(--indigo-200)"></rect><rect x="15.5" y="22" width="11" height="30" rx="3" fill="var(--indigo-400)"></rect><rect x="31" y="10" width="11" height="42" rx="3" fill="var(--indigo-500)"></rect></svg>
+            <span style="font:var(--fw-extrabold) 28px/1 var(--font-sans);letter-spacing:-0.02em;color:var(--ink)">Flowdeck<span style="color:var(--indigo-500)">.</span></span>
+          </span>
+          <span style="display:flex;align-items:center;gap:22px"><span style="font-size:22px;font-weight:var(--fw-semibold);letter-spacing:0.06em;color:var(--border-strong)">06 / 07</span><span style="font-size:30px;color:var(--border-strong)">→</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== 07 · CTA (dark) =================== -->
+    <section data-screen-label="07 시작" style="flex:none;width:1080px;height:1080px;scroll-snap-align:center;border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5);position:relative;background:radial-gradient(130% 130% at 50% 116%, var(--indigo-600), var(--indigo-700) 50%, #16142f);font-family:var(--font-sans)">
+      <div style="position:absolute;inset:96px;display:flex;flex-direction:column;align-items:center;text-align:center">
+        <span style="display:inline-flex;align-items:flex-end;gap:15px;margin-top:40px">
+          <svg width="44" height="54" viewBox="0 0 42 52" fill="none"><rect x="0" y="30" width="11" height="22" rx="3" fill="#a5b4fc"></rect><rect x="15.5" y="22" width="11" height="30" rx="3" fill="#c7d2fe"></rect><rect x="31" y="10" width="11" height="42" rx="3" fill="#fff"></rect></svg>
+          <span style="font:var(--fw-extrabold) 40px/1 var(--font-sans);letter-spacing:-0.02em;color:#fff">Flowdeck<span style="color:#a5b4fc">.</span></span>
+        </span>
+        <h2 style="margin:auto 0 0;font-weight:var(--fw-extrabold);font-size:124px;line-height:1.04;letter-spacing:-0.04em;color:#fff">오늘,<br>한 가지부터.</h2>
+        <p style="margin:34px 0 0;font-size:33px;line-height:1.55;color:#c7d2fe;max-width:20em">가입 없이 바로 시작하세요 — 링크는 프로필에.</p>
+        <div style="margin:48px 0 auto;display:inline-flex;align-items:center;gap:13px;padding:24px 52px;border-radius:var(--radius-pill);background:#fff;color:var(--indigo-700);font-size:30px;font-weight:var(--fw-bold)">지금 시작하기 →</div>
+        <div style="width:100%;display:flex;align-items:flex-end;justify-content:space-between">
+          <span style="font-size:24px;font-weight:var(--fw-semibold);letter-spacing:0.02em;color:#c7d2fe">@flowdeck</span>
+          <span style="font-size:22px;font-weight:var(--fw-semibold);letter-spacing:0.06em;color:#8b93d6">07 / 07</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+</body>
+</html>

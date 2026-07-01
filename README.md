@@ -52,3 +52,17 @@
 ---
 
 *학습·참고용으로 공유됩니다. 자유롭게 살펴보고 영감을 얻어 가세요.*
+
+---
+
+## 라이브 데모 (실제 구현물)
+
+디자인을 실제로 구현한 HTML입니다. 내려받아 브라우저로 열면 바로 동작해요. 셋 다 `flowdeck-design-system/`의 토큰·컴포넌트를 사용합니다.
+
+| 파일 | 설명 |
+|---|---|
+| `flowdeck-landing.html` | 랜딩 페이지 (실제 DS 컴포넌트). "앱 열기"는 라이브 앱으로 연결 |
+| `flowdeck-pitch-deck.html` | 투자자·이해관계자 피치덱 — `←/→`로 넘기고 `⌘/Ctrl+P`로 PDF 저장 (뷰어: `deck-stage.js`) |
+| `flowdeck-launch-carousel.html` | 출시 SNS 캐러셀 (1080×1080 · 7장, 가로 스와이프) |
+
+> 라이브 앱: https://flowdeck-alpha.vercel.app/
